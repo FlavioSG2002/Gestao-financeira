@@ -9,524 +9,595 @@
 <meta name="theme-color" content="#020617"/>
 <title>Gestão Financeira — Flávio</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{background:#020617;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:430px;margin:0 auto;min-height:100vh;overscroll-behavior:none}
-  input,select,textarea,button{font-family:inherit;outline:none}
-  select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
-  ::-webkit-scrollbar{display:none}
-  .toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;z-index:999;animation:fadeIn .2s ease;pointer-events:none}
-  @keyframes fadeIn{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:flex;align-items:flex-end}
-  .modal-box{background:#1e293b;width:100%;border-radius:20px 20px 0 0;padding:20px;max-height:90vh;overflow-y:auto}
-  .modal-handle{width:40px;height:4px;background:#475569;border-radius:2px;margin:0 auto 16px}
-  .nav-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0f172a;border-top:1px solid #1e293b;display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-  .nav-btn{flex:1;background:none;border:none;padding:10px 4px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-  .nav-icon{font-size:20px}
-  .nav-label{font-size:9px;color:#475569;font-weight:400}
-  .nav-btn.active .nav-label{color:#60a5fa;font-weight:700}
-  .header{background:#0f172a;padding:14px 16px 10px;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:10}
-  .content{padding:14px 14px 90px}
-  .card{background:#0f172a;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid #1e293b}
-  .btn{border:none;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer;width:100%;margin-bottom:8px}
-  .btn-green{background:#16a34a;color:#fff}
-  .btn-blue{background:#1565c0;color:#fff}
-  .btn-red{background:#dc2626;color:#fff}
-  .btn-gray{background:#334155;color:#f1f5f9}
-  .btn-sm{padding:6px 12px;font-size:12px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
-  .inp{width:100%;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px 12px;color:#f1f5f9;font-size:14px;margin-bottom:10px}
-  .lbl{color:#94a3b8;font-size:11px;margin-bottom:4px;display:block}
-  .badge{border-radius:10px;padding:2px 7px;font-size:10px;font-weight:700;display:inline-block}
-  .chip{background:#1e293b;color:#64748b;border:none;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;white-space:nowrap}
-  .chip.active{background:#1565c0;color:#fff;font-weight:700}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-  .row{display:flex;justify-content:space-between;align-items:center}
-  .tag{font-size:9px;font-weight:700;padding:1px 5px;border-radius:6px}
-  .bar-wrap{background:#1e293b;border-radius:4px;height:6px;margin-top:4px}
-  .bar{height:6px;border-radius:4px}
-  .sep{border:none;border-top:1px solid #1e293b;margin:10px 0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#020617;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:430px;margin:0 auto;min-height:100vh}
+input,select,textarea,button{font-family:inherit;outline:none;-webkit-appearance:none}
+::-webkit-scrollbar{display:none}
+.header{background:#0f172a;padding:14px 16px 10px;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:50}
+.content{padding:14px 14px 90px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0f172a;border-top:1px solid #1e293b;display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:50}
+.nav-btn{flex:1;background:none;border:none;padding:10px 4px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#475569}
+.nav-btn.ativo{color:#60a5fa;font-weight:700}
+.nav-btn span:first-child{font-size:20px}
+.card{background:#0f172a;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid #1e293b}
+.btn{width:100%;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px}
+.btn-green{background:#16a34a;color:#fff}
+.btn-blue{background:#1565c0;color:#fff}
+.btn-red{background:#dc2626;color:#fff}
+.btn-gray{background:#334155;color:#f1f5f9}
+.btn-sm{padding:5px 10px;font-size:11px;border-radius:7px;border:none;cursor:pointer;font-weight:600}
+.inp{width:100%;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px 12px;color:#f1f5f9;font-size:14px;margin-bottom:10px}
+.lbl{color:#94a3b8;font-size:11px;margin-bottom:4px;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chip{background:#1e293b;color:#64748b;border:none;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;white-space:nowrap}
+.chip.ativo{background:#1565c0;color:#fff;font-weight:700}
+.bar-bg{background:#1e293b;border-radius:4px;height:6px;margin-top:4px}
+.bar-fill{height:6px;border-radius:4px}
+.sep{border:none;border-top:1px solid #1e293b;margin:8px 0}
+.tag{font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;display:inline-block}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:flex;align-items:flex-end}
+.modal{background:#1e293b;width:100%;border-radius:20px 20px 0 0;padding:20px;max-height:88vh;overflow-y:auto}
+.modal-handle{width:40px;height:4px;background:#475569;border-radius:2px;margin:0 auto 16px}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;z-index:999;display:none;white-space:nowrap}
+.verde{color:#4ade80}.vermelho{color:#f87171}.azul{color:#60a5fa}.amarelo{color:#fbbf24}
+.tela{display:none}.tela.ativa{display:block}
+select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
 </style>
 </head>
 <body>
-<div id="app"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/recharts/2.12.7/Recharts.js"></script>
+<div class="header">
+  <div class="row">
+    <div>
+      <div style="color:#60a5fa;font-weight:800;font-size:16px">💼 Gestão Financeira</div>
+      <div id="header-sub" style="color:#475569;font-size:10px">Carregando...</div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button onclick="abrirImportar()" style="background:#1e293b;color:#94a3b8;border:none;border-radius:10px;padding:7px 10px;cursor:pointer;font-size:13px">⬆️</button>
+      <button id="btn-exp" onclick="abrirExportar()" style="background:#1e293b;color:#fff;border:none;border-radius:10px;padding:7px 10px;cursor:pointer;font-size:13px;font-weight:700">📤</button>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div id="tela-cockpit" class="tela ativa"></div>
+  <div id="tela-lancar" class="tela"></div>
+  <div id="tela-extrato" class="tela"></div>
+  <div id="tela-rxo" class="tela"></div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn ativo" onclick="mudarTela('cockpit',this)"><span>🏠</span>Cockpit</button>
+  <button class="nav-btn" onclick="mudarTela('lancar',this)"><span>➕</span>Lançar</button>
+  <button class="nav-btn" onclick="mudarTela('extrato',this)"><span>📋</span>Extrato</button>
+  <button class="nav-btn" onclick="mudarTela('rxo',this)"><span>📊</span>Real×Orc</button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<!-- Modal Exportar -->
+<div id="modal-exp" class="modal-bg" style="display:none">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 style="color:#f1f5f9;font-size:17px;font-weight:700;margin-bottom:12px">📤 Exportar / Backup</h3>
+    <div class="grid2">
+      <button onclick="setAbaExp('planilha')" id="tab-planilha" class="btn btn-blue" style="margin-bottom:0">📋 Planilha</button>
+      <button onclick="setAbaExp('backup')" id="tab-backup" class="btn" style="background:#0f172a;border:1px solid #334155;margin-bottom:0">💾 Backup</button>
+    </div>
+    <div style="height:12px"></div>
+    <div id="exp-planilha">
+      <div class="card" style="margin-bottom:10px">
+        <div style="color:#fbbf24;font-size:11px;font-weight:700;margin-bottom:6px">COMO IMPORTAR NA PLANILHA:</div>
+        <div style="color:#cbd5e1;font-size:12px;line-height:1.8">
+          1. Toque em <b style="color:#4ade80">Copiar CSV</b><br>
+          2. Abra a planilha no computador<br>
+          3. Vá na aba ENTRADA DE RECEITAS E DESPESAS<br>
+          4. Cole na primeira linha vazia (Ctrl+V)<br>
+          5. Execute a macro ImportarDoApp
+        </div>
+      </div>
+      <div id="exp-novos-lista" style="background:#0f172a;border-radius:10px;padding:10px;margin-bottom:10px;max-height:120px;overflow-y:auto;font-size:12px;color:#94a3b8"></div>
+      <button onclick="copiarCSV()" class="btn btn-green" id="btn-copiar-csv">📋 Copiar CSV</button>
+      <button onclick="limparNovos()" class="btn btn-red">🗑️ Marcar exportados e limpar fila</button>
+    </div>
+    <div id="exp-backup" style="display:none">
+      <div class="card" style="margin-bottom:10px">
+        <div style="color:#fbbf24;font-size:11px;font-weight:700;margin-bottom:6px">COMO FAZER BACKUP:</div>
+        <div style="color:#cbd5e1;font-size:12px;line-height:1.8">
+          1. Toque em <b style="color:#4ade80">Copiar JSON</b><br>
+          2. Abra o Notes do iPhone<br>
+          3. Cole e salve — este é seu backup
+        </div>
+      </div>
+      <div style="background:#0f172a;border-radius:10px;padding:10px;margin-bottom:10px;max-height:80px;overflow:hidden;font-size:10px;font-family:monospace;color:#475569;word-break:break-all" id="json-preview"></div>
+      <button onclick="copiarJSON()" class="btn btn-blue" id="btn-copiar-json">📋 Copiar JSON</button>
+    </div>
+    <hr class="sep">
+    <button onclick="fecharModal('modal-exp')" class="btn btn-gray">Fechar</button>
+  </div>
+</div>
+
+<!-- Modal Importar -->
+<div id="modal-imp" class="modal-bg" style="display:none">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 style="color:#f1f5f9;font-size:17px;font-weight:700;margin-bottom:8px">⬆️ Importar Backup</h3>
+    <p style="color:#64748b;font-size:13px;margin-bottom:12px">Abra o Notes, copie o JSON e cole abaixo:</p>
+    <div id="imp-erro" style="display:none;background:#450a0a;border:1px solid #dc2626;border-radius:8px;padding:10px;color:#fca5a5;font-size:13px;margin-bottom:10px"></div>
+    <textarea id="imp-txt" placeholder="Cole o JSON do backup aqui..." style="width:100%;height:140px;background:#0f172a;border:1px solid #475569;border-radius:10px;padding:10px;color:#f1f5f9;font-size:12px;font-family:monospace;resize:none;margin-bottom:10px"></textarea>
+    <button onclick="confirmarImport()" class="btn btn-green">✅ Importar</button>
+    <button onclick="fecharModal('modal-imp')" class="btn btn-gray">Cancelar</button>
+  </div>
+</div>
+
+<!-- Modal Editar -->
+<div id="modal-edit" class="modal-bg" style="display:none">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="row" style="margin-bottom:14px">
+      <h3 style="color:#f1f5f9;font-size:16px;font-weight:700">✏️ Editar Lançamento</h3>
+      <button onclick="fecharModal('modal-edit')" class="btn-sm btn-gray">Cancelar</button>
+    </div>
+    <div class="grid2">
+      <button onclick="setTipoEdit('DESPESA')" id="edit-desp" class="btn btn-red" style="margin-bottom:0">💸 Despesa</button>
+      <button onclick="setTipoEdit('RECEITA')" id="edit-rec" class="btn" style="background:#1e293b;margin-bottom:0">💰 Receita</button>
+    </div>
+    <div style="height:10px"></div>
+    <label class="lbl">Data</label>
+    <input id="edit-data" class="inp" placeholder="DD/MM/AAAA">
+    <label class="lbl">Categoria</label>
+    <select id="edit-cat" class="inp" onchange="atualizarSubcatsEdit()"></select>
+    <label class="lbl">Sub-Categoria</label>
+    <select id="edit-subcat" class="inp"></select>
+    <label class="lbl">Destino / Origem</label>
+    <input id="edit-destino" class="inp" list="dest-list">
+    <label class="lbl">Valor (R$)</label>
+    <input id="edit-valor" type="number" inputmode="decimal" class="inp" style="font-size:18px;font-weight:700">
+    <label class="lbl">Histórico</label>
+    <input id="edit-hist" class="inp" style="margin-bottom:12px">
+    <button onclick="salvarEdicao()" class="btn btn-blue">💾 Salvar Alterações</button>
+  </div>
+</div>
+
+<datalist id="dest-list">
+  <option value="HORTIFRUTI"><option value="MERCADO"><option value="BRADESCO-PLANO DE SAUDE">
+  <option value="MURANO"><option value="COUNTRY"><option value="GAY LUSSAC"><option value="FGV">
+  <option value="VIVO"><option value="CLARO NET"><option value="NATURGY"><option value="DISPROL">
+  <option value="ITAU PRIVATE"><option value="MASTER"><option value="VISA"><option value="MARGARETH">
+  <option value="BERNARDO"><option value="DIEGO"><option value="GIOVANNA"><option value="MARIA">
+  <option value="CONDOMINIO GERIBA FERRADURINHA"><option value="CONDOMINIO SOL DE GERIBA">
+  <option value="AMPLA APTO"><option value="AMPLA BUZIOS"><option value="PREFEITURA NITEROI">
+  <option value="PET SHOP"><option value="SANTO EXPEDITO"><option value="DESPESAS PESSOAIS">
+  <option value="DESPESAS SEM CONTROLE"><option value="DETRAN COMMANDER"><option value="DETRAN COMPASS">
+  <option value="RECEITA FEDERAL"><option value="DRA TATIANA"><option value="NATALINA"><option value="ESOCIAL">
+</datalist>
+
 <script>
-const {useState,useEffect,useCallback,useRef} = React;
-const {BarChart,Bar,LineChart,Line,XAxis,YAxis,Tooltip,ResponsiveContainer,PieChart,Pie,Cell} = Recharts;
-
-// ── DADOS INICIAIS ────────────────────────────────────────────────────────
-const LANCAMENTOS_INICIAIS=[{"tipo":"RECEITA","data":"02/01/2026","mes":"01/2026","destino":"ITAU PRIVATE","valor":105000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"05/01/2026","mes":"01/2026","destino":"MASTER","valor":13184.08,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/01/2026","mes":"01/2026","destino":"VISA","valor":30227.47,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/01/2026","mes":"01/2026","destino":"MURANO","valor":4077.93,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"05/01/2026","mes":"01/2026","destino":"AMPLA APTO","valor":2393.33,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"14/01/2026","mes":"01/2026","destino":"NATURGY","valor":538.19,"banco":"ITAU","subcat":"GAS","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"09/01/2026","mes":"01/2026","destino":"COUNTRY","valor":838.95,"banco":"ITAU","subcat":"CLUBES","cat":"LAZER","hist":"","status":"pago"},{"tipo":"RECEITA","data":"09/01/2026","mes":"01/2026","destino":"DISPROL","valor":9000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"24/01/2026","mes":"01/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":6958.44,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"21/01/2026","mes":"01/2026","destino":"DETRAN COMMANDER","valor":2637.28,"banco":"ITAU","subcat":"IPVA","cat":"AUTOMOVEL","hist":"1/3","status":"pago"},{"tipo":"DESPESA","data":"15/01/2026","mes":"01/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":3227.38,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/01/2026","mes":"01/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2386.8,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"13/01/2026","mes":"01/2026","destino":"AMPLA BUZIOS","valor":1081.75,"banco":"ITAU","subcat":"LUZ","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"05/01/2026","mes":"01/2026","destino":"GAY LUSSAC","valor":4814,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/01/2026","mes":"01/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/01/2026","mes":"01/2026","destino":"BERNARDO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"mesada","status":"pago"},{"tipo":"DESPESA","data":"09/01/2026","mes":"01/2026","destino":"DIEGO","valor":450,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/01/2026","mes":"01/2026","destino":"HORTIFRUTI","valor":797.46,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"30/01/2026","mes":"01/2026","destino":"ALUGUEL BUZIOS","valor":3000,"banco":"ITAU","subcat":"ALUGUEL BUZIOS","cat":"ALUGUEL BUZIOS","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"02/02/2026","mes":"02/2026","destino":"MASTER","valor":20793.54,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"05/02/2026","mes":"02/2026","destino":"VISA","valor":25628.94,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"02/02/2026","mes":"02/2026","destino":"ITAU PRIVATE","valor":105000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"10/02/2026","mes":"02/2026","destino":"DISPROL","valor":6000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"05/02/2026","mes":"02/2026","destino":"MURANO","valor":4010.33,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/02/2026","mes":"02/2026","destino":"AMPLA APTO","valor":1862.99,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"13/02/2026","mes":"02/2026","destino":"NATURGY","valor":320.8,"banco":"ITAU","subcat":"GAS","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"10/02/2026","mes":"02/2026","destino":"PREFEITURA NITEROI","valor":2045.15,"banco":"ITAU","subcat":"IPTU","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"09/02/2026","mes":"02/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/02/2026","mes":"02/2026","destino":"GAY LUSSAC","valor":4814,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/02/2026","mes":"02/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":7967.2,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"25/02/2026","mes":"02/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":3672.62,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/02/2026","mes":"02/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2781.42,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/02/2026","mes":"02/2026","destino":"AMPLA BUZIOS","valor":491.87,"banco":"ITAU","subcat":"LUZ","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/02/2026","mes":"02/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/02/2026","mes":"02/2026","destino":"BERNARDO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"mesada","status":"pago"},{"tipo":"DESPESA","data":"01/02/2026","mes":"02/2026","destino":"DIEGO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"mesada","status":"pago"},{"tipo":"DESPESA","data":"03/02/2026","mes":"02/2026","destino":"HORTIFRUTI","valor":740.7,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"04/03/2026","mes":"03/2026","destino":"MASTER","valor":20847.23,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/03/2026","mes":"03/2026","destino":"VISA","valor":17174.48,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"02/03/2026","mes":"03/2026","destino":"ITAU PRIVATE","valor":100000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"10/03/2026","mes":"03/2026","destino":"DISPROL","valor":6000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"05/03/2026","mes":"03/2026","destino":"MURANO","valor":4419.67,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/03/2026","mes":"03/2026","destino":"AMPLA APTO","valor":2695.79,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"28/03/2026","mes":"03/2026","destino":"NATURGY","valor":612.41,"banco":"ITAU","subcat":"GAS","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"10/03/2026","mes":"03/2026","destino":"PREFEITURA NITEROI","valor":2045.15,"banco":"ITAU","subcat":"IPTU","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"12/03/2026","mes":"03/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"17/03/2026","mes":"03/2026","destino":"GAY LUSSAC","valor":4911.88,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"23/03/2026","mes":"03/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":8190.66,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"23/03/2026","mes":"03/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":3664.47,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"23/03/2026","mes":"03/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2615.27,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"12/03/2026","mes":"03/2026","destino":"AMPLA BUZIOS","valor":747.57,"banco":"ITAU","subcat":"LUZ","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"10/03/2026","mes":"03/2026","destino":"COUNTRY","valor":838.95,"banco":"ITAU","subcat":"CLUBES","cat":"LAZER","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/03/2026","mes":"03/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/03/2026","mes":"03/2026","destino":"DIEGO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"mesada","status":"pago"},{"tipo":"DESPESA","data":"10/03/2026","mes":"03/2026","destino":"HORTIFRUTI","valor":848.6,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"28/03/2026","mes":"03/2026","destino":"JOGOS LOTERIA","valor":964.89,"banco":"ITAU","subcat":"JOGOS LOTERIA","cat":"OUTRAS ENTRADAS","hist":"quadra mega sena","status":"Receita ok"},{"tipo":"DESPESA","data":"06/04/2026","mes":"04/2026","destino":"MASTER","valor":17707.5,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/04/2026","mes":"04/2026","destino":"VISA","valor":20290.47,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"01/04/2026","mes":"04/2026","destino":"ITAU PRIVATE","valor":98000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"10/04/2026","mes":"04/2026","destino":"DISPROL","valor":6000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"06/04/2026","mes":"04/2026","destino":"MURANO","valor":5140.65,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/04/2026","mes":"04/2026","destino":"AMPLA APTO","valor":2642.42,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"17/04/2026","mes":"04/2026","destino":"NATURGY","valor":806.01,"banco":"ITAU","subcat":"GAS","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"10/04/2026","mes":"04/2026","destino":"PREFEITURA NITEROI","valor":2045.15,"banco":"ITAU","subcat":"IPTU","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/04/2026","mes":"04/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"08/04/2026","mes":"04/2026","destino":"GAY LUSSAC","valor":4814,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"12/04/2026","mes":"04/2026","destino":"SANTO EXPEDITO","valor":661.5,"banco":"ITAU","subcat":"INGLES","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/04/2026","mes":"04/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":8190.66,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/04/2026","mes":"04/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":2713.67,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/04/2026","mes":"04/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2461.27,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"13/04/2026","mes":"04/2026","destino":"AMPLA BUZIOS","valor":367.2,"banco":"ITAU","subcat":"LUZ","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"07/04/2026","mes":"04/2026","destino":"COUNTRY","valor":838.95,"banco":"ITAU","subcat":"CLUBES","cat":"LAZER","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/04/2026","mes":"04/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/04/2026","mes":"04/2026","destino":"BERNARDO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/04/2026","mes":"04/2026","destino":"DIEGO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"07/04/2026","mes":"04/2026","destino":"HORTIFRUTI","valor":1811.56,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"04/05/2026","mes":"05/2026","destino":"MASTER","valor":17352.87,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"05/05/2026","mes":"05/2026","destino":"VISA","valor":17983.72,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"04/05/2026","mes":"05/2026","destino":"ITAU PRIVATE","valor":100000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"11/05/2026","mes":"05/2026","destino":"DISPROL","valor":6000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"05/05/2026","mes":"05/2026","destino":"MURANO","valor":5550.18,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"19/05/2026","mes":"05/2026","destino":"NATURGY","valor":716.45,"banco":"ITAU","subcat":"GAS","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/05/2026","mes":"05/2026","destino":"PREFEITURA NITEROI","valor":2045.15,"banco":"ITAU","subcat":"IPTU","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"07/05/2026","mes":"05/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/05/2026","mes":"05/2026","destino":"GAY LUSSAC","valor":4814,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/05/2026","mes":"05/2026","destino":"SANTO EXPEDITO","valor":727,"banco":"ITAU","subcat":"INGLES","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/05/2026","mes":"05/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":8190.66,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"22/05/2026","mes":"05/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":2987.34,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/05/2026","mes":"05/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2716.9,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"13/05/2026","mes":"05/2026","destino":"AMPLA BUZIOS","valor":522.32,"banco":"ITAU","subcat":"LUZ","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"08/05/2026","mes":"05/2026","destino":"COUNTRY","valor":838.95,"banco":"ITAU","subcat":"CLUBES","cat":"LAZER","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/05/2026","mes":"05/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/05/2026","mes":"05/2026","destino":"BERNARDO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"MESADA","status":"pago"},{"tipo":"DESPESA","data":"01/05/2026","mes":"05/2026","destino":"DIEGO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"MESASA","status":"pago"},{"tipo":"DESPESA","data":"11/05/2026","mes":"05/2026","destino":"HORTIFRUTI","valor":1646.64,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"05/06/2026","mes":"06/2026","destino":"MASTER","valor":16139.74,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/06/2026","mes":"06/2026","destino":"VISA","valor":19129.61,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"01/06/2026","mes":"06/2026","destino":"ITAU PRIVATE","valor":100000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"11/06/2026","mes":"06/2026","destino":"DISPROL","valor":8000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"03/06/2026","mes":"06/2026","destino":"MURANO","valor":5244.77,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/06/2026","mes":"06/2026","destino":"AMPLA APTO","valor":5045.42,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"2 meses","status":"pago"},{"tipo":"DESPESA","data":"13/06/2026","mes":"06/2026","destino":"NATURGY","valor":1009.3,"banco":"ITAU","subcat":"GAS","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"10/06/2026","mes":"06/2026","destino":"PREFEITURA NITEROI","valor":2045.15,"banco":"ITAU","subcat":"IPTU","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/06/2026","mes":"06/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/06/2026","mes":"06/2026","destino":"GAY LUSSAC","valor":4814,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"09/06/2026","mes":"06/2026","destino":"SANTO EXPEDITO","valor":727,"banco":"ITAU","subcat":"INGLES","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"25/06/2026","mes":"06/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":8190.66,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"25/06/2026","mes":"06/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":2857.43,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"27/06/2026","mes":"06/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2774.7,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"12/06/2026","mes":"06/2026","destino":"AMPLA BUZIOS","valor":272.72,"banco":"ITAU","subcat":"LUZ","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"08/06/2026","mes":"06/2026","destino":"COUNTRY","valor":838.95,"banco":"ITAU","subcat":"CLUBES","cat":"LAZER","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/06/2026","mes":"06/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/06/2026","mes":"06/2026","destino":"BERNARDO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"MESADA","status":"pago"},{"tipo":"DESPESA","data":"01/06/2026","mes":"06/2026","destino":"DIEGO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"MESADA","status":"pago"},{"tipo":"DESPESA","data":"01/06/2026","mes":"06/2026","destino":"GIOVANNA","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"MESADA","status":"pago"},{"tipo":"DESPESA","data":"08/06/2026","mes":"06/2026","destino":"HORTIFRUTI","valor":1664.01,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/07/2026","mes":"07/2026","destino":"MASTER","valor":18490.76,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/07/2026","mes":"07/2026","destino":"VISA","valor":15782.37,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"01/07/2026","mes":"07/2026","destino":"ITAU PRIVATE","valor":96500,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"03/07/2026","mes":"07/2026","destino":"DISPROL","valor":363.91,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"reembolso","status":"Receita ok"},{"tipo":"DESPESA","data":"03/07/2026","mes":"07/2026","destino":"MURANO","valor":5160.8,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/07/2026","mes":"07/2026","destino":"AMPLA APTO","valor":1248.65,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/07/2026","mes":"07/2026","destino":"VIVO","valor":530.19,"banco":"ITAU","subcat":"TELEFONIA/INTERNET","cat":"TELEFONIA/INTERNET","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/07/2026","mes":"07/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"07/07/2026","mes":"07/2026","destino":"SANTO EXPEDITO","valor":727,"banco":"ITAU","subcat":"INGLES","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/07/2026","mes":"07/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/07/2026","mes":"07/2026","destino":"GIOVANNA","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"mesada","status":"pago"},{"tipo":"DESPESA","data":"07/07/2026","mes":"07/2026","destino":"HORTIFRUTI","valor":1754.64,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"04/07/2026","mes":"07/2026","destino":"mundial","valor":2047.72,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"churrasco bernardo","status":"pago"},{"tipo":"DESPESA","data":"01/07/2026","mes":"07/2026","destino":"DESPESAS PESSOAIS","valor":4800,"banco":"ITAU","subcat":"PESSOAL","cat":"LAZER","hist":"","status":"pago"},{"tipo":"DESPESA","data":"07/07/2026","mes":"07/2026","destino":"PET SHOP","valor":322.5,"banco":"ITAU","subcat":"BANHO/TOSA","cat":"PET","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/07/2026","mes":"07/2026","destino":"RECEITA FEDERAL DIV:15732164","valor":204.62,"banco":"ITAU","subcat":"DIVIDA IMPOSTOS","cat":"IMPOSTOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/07/2026","mes":"07/2026","destino":"RECEITA FEDERAL DIV:15732165","valor":207.82,"banco":"ITAU","subcat":"DIVIDA IMPOSTOS","cat":"IMPOSTOS","hist":"","status":"pago"}];
-
-const ORCAMENTO=[{"destino":"DISPROL","cat":"CONSULTORIA","valores":{"JAN":9000,"FEV":6000,"MAR":6000,"ABR":6050,"MAI":6000,"JUN":8000,"JUL":8000,"AGO":10000,"SET":12000,"OUT":12000,"NOV":12000,"DEZ":12000},"total":107050},{"destino":"ITAU PRIVATE","cat":"RESGATE INVESTIMENTO","valores":{"JAN":105000,"FEV":105000,"MAR":100000,"ABR":98000,"MAI":100000,"JUN":100000,"JUL":96000,"AGO":95000,"SET":90000,"OUT":90000,"NOV":90000,"DEZ":90000},"total":1159000},{"destino":"MARGARETH","cat":"AJUDA MENSAL","valores":{"JAN":-1500,"FEV":-1500,"MAR":-1500,"ABR":-1500,"MAI":-1500,"JUN":-1500,"JUL":-1500,"AGO":-1500,"SET":-1500,"OUT":-1500,"NOV":-1500,"DEZ":-1500},"total":-18000},{"destino":"HORTIFRUTI","cat":"ALIMENTAÇÃO","valores":{"JAN":-2000,"FEV":-2000,"MAR":-2000,"ABR":-2000,"MAI":-2000,"JUN":-1700,"JUL":-2000,"AGO":-2000,"SET":-2000,"OUT":-2000,"NOV":-2000,"DEZ":-2000},"total":-23700},{"destino":"MURANO","cat":"APTO","valores":{"JAN":-4125,"FEV":-4125,"MAR":-4125,"ABR":-4125,"MAI":-4125,"JUN":-4125,"JUL":-4125,"AGO":-4125,"SET":-4125,"OUT":-4125,"NOV":-4125,"DEZ":-4125},"total":-49500},{"destino":"NATURGY","cat":"APTO","valores":{"JAN":-700,"FEV":-700,"MAR":-700,"ABR":-700,"MAI":-700,"JUN":-700,"JUL":-700,"AGO":-700,"SET":-700,"OUT":-700,"NOV":-700,"DEZ":-700},"total":-8400},{"destino":"PREFEITURA NITEROI","cat":"APTO","valores":{"JAN":0,"FEV":-2045.15,"MAR":-2045.15,"ABR":-2045.15,"MAI":-2045.15,"JUN":-2045.15,"JUL":-2045.15,"AGO":-2045.15,"SET":-2045.15,"OUT":-2045.15,"NOV":-2045.15,"DEZ":-2045.15},"total":-22496.65},{"destino":"AMPLA APTO","cat":"APTO","valores":{"JAN":-1800,"FEV":-1800,"MAR":-1800,"ABR":-1800,"MAI":-1800,"JUN":-1800,"JUL":-1800,"AGO":-1800,"SET":-1800,"OUT":-1800,"NOV":-1800,"DEZ":-1800},"total":-21600},{"destino":"MASTER","cat":"CARTOES DE CREDITO","valores":{"JAN":-15000,"FEV":-15000,"MAR":-15000,"ABR":-15000,"MAI":-15000,"JUN":-15000,"JUL":-15000,"AGO":-15000,"SET":-15000,"OUT":-15000,"NOV":-15000,"DEZ":-15000},"total":-180000},{"destino":"VISA","cat":"CARTOES DE CREDITO","valores":{"JAN":-20000,"FEV":-20000,"MAR":-20000,"ABR":-20000,"MAI":-20000,"JUN":-20000,"JUL":-20000,"AGO":-20000,"SET":-20000,"OUT":-20000,"NOV":-20000,"DEZ":-20000},"total":-240000},{"destino":"CONDOMINIO GERIBA FERRADURINHA","cat":"CASAS BUZIOS","valores":{"JAN":-3000,"FEV":-3000,"MAR":-3000,"ABR":-3000,"MAI":-3000,"JUN":-3000,"JUL":-3000,"AGO":-3000,"SET":-3000,"OUT":-3000,"NOV":-3000,"DEZ":-3000},"total":-36000},{"destino":"CONDOMINIO SOL DE GERIBA","cat":"CASAS BUZIOS","valores":{"JAN":-2273.35,"FEV":-2273.35,"MAR":-2273.35,"ABR":-2273.35,"MAI":-2273.35,"JUN":-2273.35,"JUL":-2273.35,"AGO":-2273.35,"SET":-2273.35,"OUT":-2273.35,"NOV":-2273.35,"DEZ":-2273.35},"total":-27280.2},{"destino":"FGV","cat":"EDUCAÇÃO","valores":{"JAN":-7186.41,"FEV":-7186.41,"MAR":-7186.41,"ABR":-7186.41,"MAI":-7186.41,"JUN":-7186.41,"JUL":-7186.41,"AGO":-7186.41,"SET":-7186.41,"OUT":-7186.41,"NOV":-7186.41,"DEZ":-7186.41},"total":-86236.92},{"destino":"GAY LUSSAC","cat":"EDUCAÇÃO","valores":{"JAN":-4814,"FEV":-4814,"MAR":-4814,"ABR":-4814,"MAI":-4814,"JUN":-4814,"JUL":-4814,"AGO":-4814,"SET":-4814,"OUT":-4814,"NOV":-4814,"DEZ":-4814},"total":-57768},{"destino":"SANTO EXPEDITO","cat":"EDUCAÇÃO","valores":{"JAN":-727,"FEV":-727,"MAR":0,"ABR":-727,"MAI":-727,"JUN":-727,"JUL":-727,"AGO":-727,"SET":-727,"OUT":-727,"NOV":-727,"DEZ":-727},"total":-7997},{"destino":"BRADESCO-PLANO DE SAUDE","cat":"SAUDE","valores":{"JAN":-8190.66,"FEV":-8190.66,"MAR":-8190.66,"ABR":-8190.66,"MAI":-8190.66,"JUN":-8190.66,"JUL":-8190.66,"AGO":-8190.66,"SET":-8190.66,"OUT":-8190.66,"NOV":-8190.66,"DEZ":-8190.66},"total":-98287.92},{"destino":"COUNTRY","cat":"LAZER","valores":{"JAN":-839,"FEV":-839,"MAR":-839,"ABR":-839,"MAI":-839,"JUN":-839,"JUL":-839,"AGO":-839,"SET":-839,"OUT":-839,"NOV":-839,"DEZ":-839},"total":-10068},{"destino":"DESPESAS PESSOAIS","cat":"LAZER","valores":{"JAN":-8050,"FEV":-8050,"MAR":-8050,"ABR":-8050,"MAI":-8050,"JUN":-8050,"JUL":-8050,"AGO":-8050,"SET":-8050,"OUT":-8050,"NOV":-8050,"DEZ":-8050},"total":-96600},{"destino":"VIVO","cat":"TELEFONIA/INTERNET","valores":{"JAN":-550,"FEV":-550,"MAR":-550,"ABR":-550,"MAI":-550,"JUN":-550,"JUL":-550,"AGO":-550,"SET":-550,"OUT":-550,"NOV":-550,"DEZ":-550},"total":-6600}];
-
-const CAT_SUB={"RESGATE INVESTIMENTO":["RESGATE INVESTIMENTO"],"ALIMENTAÇÃO":["LANCHONETES","MERCADO","RESTAURANTES"],"FUNCIONARIO":["DIARISTA","ESOCIAL","PASSAGEM","RESCISAO","SALARIO"],"PLANO DE SAUDE REEMBOLSO":["PLANO DE SAUDE REEMBOLSO"],"DESPESAS SEM CONTROLE":["DESPESAS SEM CONTROLE"],"AJUDA MENSAL":["DESPESAS COM FILHOS","MAG"],"CARTOES DE CREDITO":["CARTOES DE CREDITO"],"APTO":["CONDOMINIO","DESPESAS GERAIS APTO","GAS","IPTU","LUZ"],"TELEFONIA/INTERNET":["TELEFONIA/INTERNET"],"CASAS BUZIOS":["CONDOMINIO","INTERNET","IPTU","LUZ"],"LAZER":["CLUBES","PESSOAL"],"EDUCAÇÃO":["AULA PARTICULAR","COLEGIO","EDUCAÇÃO","FACULDADE","INGLES"],"VIAGENS/FERIAS":["VIAGENS/FERIAS"],"CONSULTORIA":["CONSULTORIA"],"AUTOMOVEL":["AUTOMOVEL","ESTACIONAMENTO","GRT","IPVA","MULTAS"],"PET":["BANHO/TOSA"],"SAUDE":["DENTISTA","MEDICOS","PLANO DE SAUDE"],"ALUGUEL BUZIOS":["ALUGUEL BUZIOS"],"OUTRAS ENTRADAS":["JOGOS LOTERIA","JUROS BANCARIOS","OUTRAS ENTRADAS"],"IMPOSTOS":["DIVIDA IMPOSTOS","IMPOSTOS COM CONSULTORIA"]};
+// ── DADOS ─────────────────────────────────────────────────────────────────
+const CAT_SUB={"RESGATE INVESTIMENTO":["RESGATE INVESTIMENTO"],"ALIMENTAÇÃO":["LANCHONETES","MERCADO","RESTAURANTES"],"FUNCIONARIO":["DIARISTA","ESOCIAL","PASSAGEM","RESCISAO","SALARIO"],"PLANO DE SAUDE REEMBOLSO":["PLANO DE SAUDE REEMBOLSO"],"DESPESAS SEM CONTROLE":["DESPESAS SEM CONTROLE"],"AJUDA MENSAL":["DESPESAS COM FILHOS","MAG"],"CARTOES DE CREDITO":["CARTOES DE CREDITO"],"APTO":["CONDOMINIO","DESPESAS GERAIS APTO","GAS","IPTU","LUZ"],"TELEFONIA/INTERNET":["TELEFONIA/INTERNET"],"CASAS BUZIOS":["CONDOMINIO","INTERNET","IPTU","LUZ"],"LAZER":["CLUBES","PESSOAL"],"EDUCAÇÃO":["AULA PARTICULAR","COLEGIO","FACULDADE","INGLES"],"VIAGENS/FERIAS":["VIAGENS/FERIAS"],"CONSULTORIA":["CONSULTORIA"],"AUTOMOVEL":["AUTOMOVEL","ESTACIONAMENTO","IPVA","MULTAS"],"PET":["BANHO/TOSA"],"SAUDE":["DENTISTA","MEDICOS","PLANO DE SAUDE"],"ALUGUEL BUZIOS":["ALUGUEL BUZIOS"],"OUTRAS ENTRADAS":["JOGOS LOTERIA","OUTRAS ENTRADAS"],"IMPOSTOS":["DIVIDA IMPOSTOS","IMPOSTOS"]};
 const CATEGORIAS=Object.keys(CAT_SUB).sort();
-const MESES_L={1:"Jan",2:"Fev",3:"Mar",4:"Abr",5:"Mai",6:"Jun",7:"Jul",8:"Ago",9:"Set",10:"Out",11:"Nov",12:"Dez"};
+const MESES_L=["","Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
 const MESES_K=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
 const CORES={"ALIMENTAÇÃO":"#22c55e","AJUDA MENSAL":"#f59e0b","APTO":"#3b82f6","AUTOMOVEL":"#6366f1","CARTOES DE CREDITO":"#ef4444","CASAS BUZIOS":"#14b8a6","CONSULTORIA":"#10b981","DESPESAS SEM CONTROLE":"#94a3b8","EDUCAÇÃO":"#a78bfa","FUNCIONARIO":"#fb923c","IMPOSTOS":"#dc2626","LAZER":"#ec4899","OUTRAS ENTRADAS":"#84cc16","PET":"#f97316","PLANO DE SAUDE REEMBOLSO":"#06b6d4","RESGATE INVESTIMENTO":"#16a34a","SAUDE":"#e879f9","TELEFONIA/INTERNET":"#64748b","VIAGENS/FERIAS":"#fbbf24","ALUGUEL BUZIOS":"#2dd4bf"};
-const DESTINOS_COMUNS=["HORTIFRUTI","MERCADO","BRADESCO-PLANO DE SAUDE","MURANO","COUNTRY","GAY LUSSAC","FGV","VIVO","CLARO NET","NATURGY","DISPROL","ITAU PRIVATE","MASTER","VISA","MARGARETH","BERNARDO","DIEGO","GIOVANNA","MARIA","PATRICIA","MARILENE","GILVAN","CONDOMINIO GERIBA FERRADURINHA","CONDOMINIO SOL DE GERIBA","AMPLA APTO","AMPLA BUZIOS","PREFEITURA NITEROI","PET SHOP","DRA TATIANA","SANTO EXPEDITO","DESPESAS PESSOAIS","DESPESAS SEM CONTROLE","COUNTRY","NATALINA","ESOCIAL","RECEITA FEDERAL DIV:15732164","RECEITA FEDERAL DIV:15732165","DETRAN COMMANDER","DETRAN COMPASS"];
-const SALDOS={sistema:43601.45,banco:44001.95,disponivel:41601.45,desp_pagar:27457.21,sobra_mes:14144.24,visa_usado:5556,visa_limite:20000,master_usado:5764,master_limite:15000};
-const KEY="gestao_fin_flavio_v2";
+const SALDOS={sistema:43601.45,banco:44001.95,disponivel:41601.45,desp_pagar:27457.21,visa_usado:5556,visa_limite:20000,master_usado:5764,master_limite:15000};
+const ORC=[{"destino":"DISPROL","cat":"CONSULTORIA","v":{"JAN":9000,"FEV":6000,"MAR":6000,"ABR":6050,"MAI":6000,"JUN":8000,"JUL":8000,"AGO":10000,"SET":12000,"OUT":12000,"NOV":12000,"DEZ":12000}},{"destino":"ITAU PRIVATE","cat":"RESGATE INVESTIMENTO","v":{"JAN":105000,"FEV":105000,"MAR":100000,"ABR":98000,"MAI":100000,"JUN":100000,"JUL":96000,"AGO":95000,"SET":90000,"OUT":90000,"NOV":90000,"DEZ":90000}},{"destino":"MARGARETH","cat":"AJUDA MENSAL","v":{"JAN":-1500,"FEV":-1500,"MAR":-1500,"ABR":-1500,"MAI":-1500,"JUN":-1500,"JUL":-1500,"AGO":-1500,"SET":-1500,"OUT":-1500,"NOV":-1500,"DEZ":-1500}},{"destino":"HORTIFRUTI","cat":"ALIMENTAÇÃO","v":{"JAN":-2000,"FEV":-2000,"MAR":-2000,"ABR":-2000,"MAI":-2000,"JUN":-1700,"JUL":-2000,"AGO":-2000,"SET":-2000,"OUT":-2000,"NOV":-2000,"DEZ":-2000}},{"destino":"MURANO","cat":"APTO","v":{"JAN":-4125,"FEV":-4125,"MAR":-4125,"ABR":-4125,"MAI":-4125,"JUN":-4125,"JUL":-4125,"AGO":-4125,"SET":-4125,"OUT":-4125,"NOV":-4125,"DEZ":-4125}},{"destino":"NATURGY","cat":"APTO","v":{"JAN":-700,"FEV":-700,"MAR":-700,"ABR":-700,"MAI":-700,"JUN":-700,"JUL":-700,"AGO":-700,"SET":-700,"OUT":-700,"NOV":-700,"DEZ":-700}},{"destino":"PREFEITURA NITEROI","cat":"APTO","v":{"JAN":0,"FEV":-2045,"MAR":-2045,"ABR":-2045,"MAI":-2045,"JUN":-2045,"JUL":-2045,"AGO":-2045,"SET":-2045,"OUT":-2045,"NOV":-2045,"DEZ":-2045}},{"destino":"AMPLA APTO","cat":"APTO","v":{"JAN":-1800,"FEV":-1800,"MAR":-1800,"ABR":-1800,"MAI":-1800,"JUN":-1800,"JUL":-1800,"AGO":-1800,"SET":-1800,"OUT":-1800,"NOV":-1800,"DEZ":-1800}},{"destino":"MASTER","cat":"CARTOES DE CREDITO","v":{"JAN":-15000,"FEV":-15000,"MAR":-15000,"ABR":-15000,"MAI":-15000,"JUN":-15000,"JUL":-15000,"AGO":-15000,"SET":-15000,"OUT":-15000,"NOV":-15000,"DEZ":-15000}},{"destino":"VISA","cat":"CARTOES DE CREDITO","v":{"JAN":-20000,"FEV":-20000,"MAR":-20000,"ABR":-20000,"MAI":-20000,"JUN":-20000,"JUL":-20000,"AGO":-20000,"SET":-20000,"OUT":-20000,"NOV":-20000,"DEZ":-20000}},{"destino":"FGV","cat":"EDUCAÇÃO","v":{"JAN":-7186,"FEV":-7186,"MAR":-7186,"ABR":-7186,"MAI":-7186,"JUN":-7186,"JUL":-7186,"AGO":-7186,"SET":-7186,"OUT":-7186,"NOV":-7186,"DEZ":-7186}},{"destino":"GAY LUSSAC","cat":"EDUCAÇÃO","v":{"JAN":-4814,"FEV":-4814,"MAR":-4814,"ABR":-4814,"MAI":-4814,"JUN":-4814,"JUL":-4814,"AGO":-4814,"SET":-4814,"OUT":-4814,"NOV":-4814,"DEZ":-4814}},{"destino":"SANTO EXPEDITO","cat":"EDUCAÇÃO","v":{"JAN":-727,"FEV":-727,"MAR":0,"ABR":-727,"MAI":-727,"JUN":-727,"JUL":-727,"AGO":-727,"SET":-727,"OUT":-727,"NOV":-727,"DEZ":-727}},{"destino":"BRADESCO-PLANO DE SAUDE","cat":"SAUDE","v":{"JAN":-8190,"FEV":-8190,"MAR":-8190,"ABR":-8190,"MAI":-8190,"JUN":-8190,"JUL":-8190,"AGO":-8190,"SET":-8190,"OUT":-8190,"NOV":-8190,"DEZ":-8190}},{"destino":"COUNTRY","cat":"LAZER","v":{"JAN":-839,"FEV":-839,"MAR":-839,"ABR":-839,"MAI":-839,"JUN":-839,"JUL":-839,"AGO":-839,"SET":-839,"OUT":-839,"NOV":-839,"DEZ":-839}},{"destino":"DESPESAS PESSOAIS","cat":"LAZER","v":{"JAN":-8050,"FEV":-8050,"MAR":-8050,"ABR":-8050,"MAI":-8050,"JUN":-8050,"JUL":-8050,"AGO":-8050,"SET":-8050,"OUT":-8050,"NOV":-8050,"DEZ":-8050}},{"destino":"VIVO","cat":"TELEFONIA/INTERNET","v":{"JAN":-550,"FEV":-550,"MAR":-550,"ABR":-550,"MAI":-550,"JUN":-550,"JUL":-550,"AGO":-550,"SET":-550,"OUT":-550,"NOV":-550,"DEZ":-550}},{"destino":"CONDOMINIO GERIBA FERRADURINHA","cat":"CASAS BUZIOS","v":{"JAN":-3000,"FEV":-3000,"MAR":-3000,"ABR":-3000,"MAI":-3000,"JUN":-3000,"JUL":-3000,"AGO":-3000,"SET":-3000,"OUT":-3000,"NOV":-3000,"DEZ":-3000}},{"destino":"CONDOMINIO SOL DE GERIBA","cat":"CASAS BUZIOS","v":{"JAN":-2273,"FEV":-2273,"MAR":-2273,"ABR":-2273,"MAI":-2273,"JUN":-2273,"JUL":-2273,"AGO":-2273,"SET":-2273,"OUT":-2273,"NOV":-2273,"DEZ":-2273}}];
 
-const BRL=v=>`R$ ${Math.abs(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}`;
-const fmtMes=m=>{const[mm,aa]=m.split("/");return `${MESES_L[+mm]}/${aa.slice(2)}`;};
+const LANC_INICIAIS=[{"tipo":"RECEITA","data":"02/01/2026","mes":"01/2026","destino":"ITAU PRIVATE","valor":105000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"05/01/2026","mes":"01/2026","destino":"MASTER","valor":13184.08,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/01/2026","mes":"01/2026","destino":"VISA","valor":30227.47,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/01/2026","mes":"01/2026","destino":"MURANO","valor":4077.93,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"05/01/2026","mes":"01/2026","destino":"AMPLA APTO","valor":2393.33,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"14/01/2026","mes":"01/2026","destino":"NATURGY","valor":538.19,"banco":"ITAU","subcat":"GAS","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"09/01/2026","mes":"01/2026","destino":"COUNTRY","valor":838.95,"banco":"ITAU","subcat":"CLUBES","cat":"LAZER","hist":"","status":"pago"},{"tipo":"RECEITA","data":"09/01/2026","mes":"01/2026","destino":"DISPROL","valor":9000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"24/01/2026","mes":"01/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":6958.44,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"21/01/2026","mes":"01/2026","destino":"DETRAN COMMANDER","valor":2637.28,"banco":"ITAU","subcat":"IPVA","cat":"AUTOMOVEL","hist":"1/3","status":"pago"},{"tipo":"DESPESA","data":"15/01/2026","mes":"01/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":3227.38,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/01/2026","mes":"01/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2386.8,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"13/01/2026","mes":"01/2026","destino":"AMPLA BUZIOS","valor":1081.75,"banco":"ITAU","subcat":"LUZ","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"05/01/2026","mes":"01/2026","destino":"GAY LUSSAC","valor":4814,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/01/2026","mes":"01/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/01/2026","mes":"01/2026","destino":"BERNARDO","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"mesada","status":"pago"},{"tipo":"DESPESA","data":"03/01/2026","mes":"01/2026","destino":"HORTIFRUTI","valor":797.46,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/02/2026","mes":"02/2026","destino":"MASTER","valor":20793.54,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"05/02/2026","mes":"02/2026","destino":"VISA","valor":25628.94,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"02/02/2026","mes":"02/2026","destino":"ITAU PRIVATE","valor":105000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"10/02/2026","mes":"02/2026","destino":"DISPROL","valor":6000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"05/02/2026","mes":"02/2026","destino":"MURANO","valor":4010.33,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/02/2026","mes":"02/2026","destino":"AMPLA APTO","valor":1862.99,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"10/02/2026","mes":"02/2026","destino":"PREFEITURA NITEROI","valor":2045.15,"banco":"ITAU","subcat":"IPTU","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"09/02/2026","mes":"02/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/02/2026","mes":"02/2026","destino":"GAY LUSSAC","valor":4814,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/02/2026","mes":"02/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":7967.2,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"25/02/2026","mes":"02/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":3672.62,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/02/2026","mes":"02/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2781.42,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/02/2026","mes":"02/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/02/2026","mes":"02/2026","destino":"HORTIFRUTI","valor":740.7,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"04/03/2026","mes":"03/2026","destino":"MASTER","valor":20847.23,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/03/2026","mes":"03/2026","destino":"VISA","valor":17174.48,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"02/03/2026","mes":"03/2026","destino":"ITAU PRIVATE","valor":100000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"10/03/2026","mes":"03/2026","destino":"DISPROL","valor":6000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"05/03/2026","mes":"03/2026","destino":"MURANO","valor":4419.67,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/03/2026","mes":"03/2026","destino":"AMPLA APTO","valor":2695.79,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"10/03/2026","mes":"03/2026","destino":"PREFEITURA NITEROI","valor":2045.15,"banco":"ITAU","subcat":"IPTU","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"12/03/2026","mes":"03/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"17/03/2026","mes":"03/2026","destino":"GAY LUSSAC","valor":4911.88,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"23/03/2026","mes":"03/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":8190.66,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"23/03/2026","mes":"03/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":3664.47,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"23/03/2026","mes":"03/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2615.27,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"10/03/2026","mes":"03/2026","destino":"COUNTRY","valor":838.95,"banco":"ITAU","subcat":"CLUBES","cat":"LAZER","hist":"","status":"pago"},{"tipo":"DESPESA","data":"02/03/2026","mes":"03/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"10/03/2026","mes":"03/2026","destino":"HORTIFRUTI","valor":848.6,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/04/2026","mes":"04/2026","destino":"MASTER","valor":17707.5,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/04/2026","mes":"04/2026","destino":"VISA","valor":20290.47,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"01/04/2026","mes":"04/2026","destino":"ITAU PRIVATE","valor":98000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"10/04/2026","mes":"04/2026","destino":"DISPROL","valor":6000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"06/04/2026","mes":"04/2026","destino":"MURANO","valor":5140.65,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/04/2026","mes":"04/2026","destino":"AMPLA APTO","valor":2642.42,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"10/04/2026","mes":"04/2026","destino":"PREFEITURA NITEROI","valor":2045.15,"banco":"ITAU","subcat":"IPTU","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/04/2026","mes":"04/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"08/04/2026","mes":"04/2026","destino":"GAY LUSSAC","valor":4814,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/04/2026","mes":"04/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":8190.66,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/04/2026","mes":"04/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":2713.67,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/04/2026","mes":"04/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2461.27,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"07/04/2026","mes":"04/2026","destino":"COUNTRY","valor":838.95,"banco":"ITAU","subcat":"CLUBES","cat":"LAZER","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/04/2026","mes":"04/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"07/04/2026","mes":"04/2026","destino":"HORTIFRUTI","valor":1811.56,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"04/05/2026","mes":"05/2026","destino":"MASTER","valor":17352.87,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"05/05/2026","mes":"05/2026","destino":"VISA","valor":17983.72,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"04/05/2026","mes":"05/2026","destino":"ITAU PRIVATE","valor":100000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"11/05/2026","mes":"05/2026","destino":"DISPROL","valor":6000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"05/05/2026","mes":"05/2026","destino":"MURANO","valor":5550.18,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/05/2026","mes":"05/2026","destino":"PREFEITURA NITEROI","valor":2045.15,"banco":"ITAU","subcat":"IPTU","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"07/05/2026","mes":"05/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/05/2026","mes":"05/2026","destino":"GAY LUSSAC","valor":4814,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/05/2026","mes":"05/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":8190.66,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"22/05/2026","mes":"05/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":2987.34,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"24/05/2026","mes":"05/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2716.9,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"08/05/2026","mes":"05/2026","destino":"COUNTRY","valor":838.95,"banco":"ITAU","subcat":"CLUBES","cat":"LAZER","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/05/2026","mes":"05/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/05/2026","mes":"05/2026","destino":"HORTIFRUTI","valor":1646.64,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"05/06/2026","mes":"06/2026","destino":"MASTER","valor":16139.74,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/06/2026","mes":"06/2026","destino":"VISA","valor":19129.61,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"01/06/2026","mes":"06/2026","destino":"ITAU PRIVATE","valor":100000,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"11/06/2026","mes":"06/2026","destino":"DISPROL","valor":8000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"","status":"Receita ok"},{"tipo":"DESPESA","data":"03/06/2026","mes":"06/2026","destino":"MURANO","valor":5244.77,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/06/2026","mes":"06/2026","destino":"AMPLA APTO","valor":5045.42,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"2 meses","status":"pago"},{"tipo":"DESPESA","data":"10/06/2026","mes":"06/2026","destino":"PREFEITURA NITEROI","valor":2045.15,"banco":"ITAU","subcat":"IPTU","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/06/2026","mes":"06/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"11/06/2026","mes":"06/2026","destino":"GAY LUSSAC","valor":4814,"banco":"ITAU","subcat":"COLEGIO","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"25/06/2026","mes":"06/2026","destino":"BRADESCO-PLANO DE SAUDE","valor":8190.66,"banco":"ITAU","subcat":"PLANO DE SAUDE","cat":"SAUDE","hist":"","status":"pago"},{"tipo":"DESPESA","data":"25/06/2026","mes":"06/2026","destino":"CONDOMINIO GERIBA FERRADURINHA","valor":2857.43,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"27/06/2026","mes":"06/2026","destino":"CONDOMINIO SOL DE GERIBA","valor":2774.7,"banco":"ITAU","subcat":"CONDOMINIO","cat":"CASAS BUZIOS","hist":"","status":"pago"},{"tipo":"DESPESA","data":"08/06/2026","mes":"06/2026","destino":"COUNTRY","valor":838.95,"banco":"ITAU","subcat":"CLUBES","cat":"LAZER","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/06/2026","mes":"06/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"08/06/2026","mes":"06/2026","destino":"HORTIFRUTI","valor":1664.01,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/07/2026","mes":"07/2026","destino":"MASTER","valor":18490.76,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/07/2026","mes":"07/2026","destino":"VISA","valor":15782.37,"banco":"ITAU","subcat":"CARTOES DE CREDITO","cat":"CARTOES DE CREDITO","hist":"","status":"pago"},{"tipo":"RECEITA","data":"01/07/2026","mes":"07/2026","destino":"ITAU PRIVATE","valor":96500,"banco":"ITAU","subcat":"RESGATE INVESTIMENTO","cat":"RESGATE INVESTIMENTO","hist":"","status":"Receita ok"},{"tipo":"RECEITA","data":"10/07/2026","mes":"07/2026","destino":"DISPROL","valor":8000,"banco":"ITAU","subcat":"CONSULTORIA","cat":"CONSULTORIA","hist":"ref junho","status":"Receita ok"},{"tipo":"DESPESA","data":"03/07/2026","mes":"07/2026","destino":"MURANO","valor":5160.8,"banco":"ITAU","subcat":"CONDOMINIO","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/07/2026","mes":"07/2026","destino":"AMPLA APTO","valor":1248.65,"banco":"ITAU","subcat":"LUZ","cat":"APTO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/07/2026","mes":"07/2026","destino":"VIVO","valor":530.19,"banco":"ITAU","subcat":"TELEFONIA/INTERNET","cat":"TELEFONIA/INTERNET","hist":"","status":"pago"},{"tipo":"DESPESA","data":"06/07/2026","mes":"07/2026","destino":"FGV","valor":7186.41,"banco":"ITAU","subcat":"FACULDADE","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"07/07/2026","mes":"07/2026","destino":"SANTO EXPEDITO","valor":727,"banco":"ITAU","subcat":"INGLES","cat":"EDUCAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/07/2026","mes":"07/2026","destino":"MARGARETH","valor":1500,"banco":"ITAU","subcat":"MAG","cat":"AJUDA MENSAL","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/07/2026","mes":"07/2026","destino":"GIOVANNA","valor":500,"banco":"ITAU","subcat":"DESPESAS COM FILHOS","cat":"AJUDA MENSAL","hist":"mesada","status":"pago"},{"tipo":"DESPESA","data":"07/07/2026","mes":"07/2026","destino":"HORTIFRUTI","valor":1754.64,"banco":"ITAU","subcat":"MERCADO","cat":"ALIMENTAÇÃO","hist":"","status":"pago"},{"tipo":"DESPESA","data":"01/07/2026","mes":"07/2026","destino":"DESPESAS PESSOAIS","valor":4800,"banco":"ITAU","subcat":"PESSOAL","cat":"LAZER","hist":"","status":"pago"},{"tipo":"DESPESA","data":"07/07/2026","mes":"07/2026","destino":"PET SHOP","valor":322.5,"banco":"ITAU","subcat":"BANHO/TOSA","cat":"PET","hist":"","status":"pago"},{"tipo":"DESPESA","data":"03/07/2026","mes":"07/2026","destino":"RECEITA FEDERAL","valor":412.44,"banco":"ITAU","subcat":"DIVIDA IMPOSTOS","cat":"IMPOSTOS","hist":"","status":"pago"}];
 
-function loadDados(){
-  try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch{}
-  return {lancamentos:[...LANCAMENTOS_INICIAIS],novos:[],exportados:[]};
+const KEY="gestao_fin_v3";
+let DB={lancamentos:[...LANC_INICIAIS],novos:[]};
+let editIdx=-1;
+
+// ── STORAGE ───────────────────────────────────────────────────────────────
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch{}}
+function carregar(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);DB.lancamentos=d.lancamentos||LANC_INICIAIS;DB.novos=d.novos||[];}}catch{}}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────
+function BRL(v){return'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtMes(m){const[mm,aa]=m.split('/');return MESES_L[+mm]+'/'+aa.slice(2);}
+
+function toast(msg,cor='#16a34a'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.background=cor;t.style.display='block';
+  setTimeout(()=>t.style.display='none',2500);
 }
-function saveDados(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch{}}
 
-// ── TOAST ─────────────────────────────────────────────────────────────────
-function Toast({msg}){return msg?React.createElement('div',{className:'toast'},msg):null;}
+function mudarTela(nome,btn){
+  document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('ativo'));
+  document.getElementById('tela-'+nome).classList.add('ativa');
+  btn.classList.add('ativo');
+  renderTela(nome);
+}
+
+function fecharModal(id){document.getElementById(id).style.display='none';}
 
 // ── COCKPIT ───────────────────────────────────────────────────────────────
-function Cockpit({lancamentos}){
-  const mes="07/2026";
-  const doMes=lancamentos.filter(l=>l.mes===mes);
-  const rec=doMes.filter(l=>l.tipo==="RECEITA").reduce((s,l)=>s+l.valor,0);
-  const desp=doMes.filter(l=>l.tipo==="DESPESA").reduce((s,l)=>s+l.valor,0);
+function renderCockpit(){
+  const mes='07/2026';
+  const doMes=DB.lancamentos.filter(l=>l.mes===mes);
+  const rec=doMes.filter(l=>l.tipo==='RECEITA').reduce((s,l)=>s+l.valor,0);
+  const desp=doMes.filter(l=>l.tipo==='DESPESA').reduce((s,l)=>s+l.valor,0);
   const pct=rec>0?desp/rec*100:0;
-  const sem=pct<80?{c:"#16a34a",t:"ÓTIMO"}:pct<90?{c:"#ca8a04",t:"BOM"}:pct<100?{c:"#ea580c",t:"MÉDIO"}:{c:"#dc2626",t:"RUIM"};
+  const sem=pct<80?{c:'#16a34a',t:'ÓTIMO'}:pct<90?{c:'#ca8a04',t:'BOM'}:pct<100?{c:'#ea580c',t:'MÉDIO'}:{c:'#dc2626',t:'RUIM'};
   const porCat={};
-  doMes.filter(l=>l.tipo==="DESPESA").forEach(l=>{porCat[l.cat]=(porCat[l.cat]||0)+l.valor;});
+  doMes.filter(l=>l.tipo==='DESPESA').forEach(l=>{porCat[l.cat]=(porCat[l.cat]||0)+l.valor;});
   const top=Object.entries(porCat).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxTop=top[0]?top[0][1]:1;
 
-  return React.createElement('div',null,
-    // Semáforo
-    React.createElement('div',{className:'card',style:{background:`linear-gradient(135deg,${sem.c},${sem.c}cc)`,border:'none',display:'flex',justifyContent:'space-between',alignItems:'center'}},
-      React.createElement('div',null,
-        React.createElement('div',{style:{color:'rgba(255,255,255,.7)',fontSize:11}},'JULHO 2026'),
-        React.createElement('div',{style:{color:'#fff',fontSize:24,fontWeight:800}},sem.t),
-        React.createElement('div',{style:{color:'rgba(255,255,255,.7)',fontSize:12}},`Gasto ${pct.toFixed(0)}% da receita`)
-      ),
-      React.createElement('div',{style:{textAlign:'right'}},
-        React.createElement('div',{style:{color:'rgba(255,255,255,.7)',fontSize:11}},'SOBRA PREVISTA'),
-        React.createElement('div',{style:{color:'#fff',fontSize:18,fontWeight:800}},BRL(rec-desp))
-      )
-    ),
-    // Saldos
-    React.createElement('div',{className:'grid2'},
-      ...[
-        {l:'Saldo Sistema',v:SALDOS.sistema,c:'#60a5fa'},
-        {l:'Saldo ITAÚ',v:SALDOS.banco,c:'#818cf8'},
-        {l:'Disponível',v:SALDOS.disponivel,c:'#4ade80'},
-        {l:'A Pagar',v:-SALDOS.desp_pagar,c:'#f87171'},
-      ].map((s,i)=>React.createElement('div',{key:i,className:'card',style:{marginBottom:0}},
-        React.createElement('div',{style:{color:'#64748b',fontSize:10,marginBottom:3}},s.l),
-        React.createElement('div',{style:{color:s.c,fontWeight:800,fontSize:14}},BRL(s.v))
-      ))
-    ),
-    React.createElement('div',{style:{height:10}}),
-    // Cartões
-    React.createElement('div',{className:'card'},
-      React.createElement('div',{style:{color:'#94a3b8',fontSize:11,fontWeight:600,marginBottom:10}},'CARTÕES DE CRÉDITO'),
-      ...[{n:'VISA',u:SALDOS.visa_usado,l:SALDOS.visa_limite},{n:'MASTER',u:SALDOS.master_usado,l:SALDOS.master_limite}].map((c,i)=>{
-        const p=c.u/c.l*100;
-        return React.createElement('div',{key:i,style:{marginBottom:i===0?12:0}},
-          React.createElement('div',{className:'row',style:{marginBottom:4}},
-            React.createElement('span',{style:{color:'#e2e8f0',fontSize:13,fontWeight:600}},c.n),
-            React.createElement('span',{style:{color:'#f1f5f9',fontSize:12}},`${BRL(c.u)} / ${BRL(c.l)}`)
-          ),
-          React.createElement('div',{className:'bar-wrap'},React.createElement('div',{className:'bar',style:{background:p>80?'#ef4444':p>60?'#f59e0b':'#22c55e',width:`${Math.min(p,100)}%`}})),
-          React.createElement('div',{style:{color:'#64748b',fontSize:10,marginTop:2}},`Disponível: ${BRL(c.l-c.u)}`)
-        );
-      })
-    ),
-    // Receitas vs Despesas
-    React.createElement('div',{className:'card'},
-      React.createElement('div',{style:{color:'#94a3b8',fontSize:11,fontWeight:600,marginBottom:8}},'JUL/2026 — RECEITAS vs DESPESAS'),
-      React.createElement('div',{className:'grid2',style:{marginBottom:8}},
-        React.createElement('div',{style:{textAlign:'center'}},React.createElement('div',{style:{color:'#64748b',fontSize:10}},'RECEITAS'),React.createElement('div',{style:{color:'#4ade80',fontWeight:800,fontSize:15}},BRL(rec))),
-        React.createElement('div',{style:{textAlign:'center'}},React.createElement('div',{style:{color:'#64748b',fontSize:10}},'DESPESAS'),React.createElement('div',{style:{color:'#f87171',fontWeight:800,fontSize:15}},BRL(desp)))
-      ),
-      React.createElement('div',{className:'bar-wrap',style:{height:8}},React.createElement('div',{className:'bar',style:{background:'#ef4444',height:8,width:`${Math.min(pct,100)}%`}}))
-    ),
-    // Top categorias
-    React.createElement('div',{className:'card'},
-      React.createElement('div',{style:{color:'#94a3b8',fontSize:11,fontWeight:600,marginBottom:10}},'TOP GASTOS — JUL'),
-      ...top.map(([cat,val],i)=>React.createElement('div',{key:i,style:{marginBottom:10}},
-        React.createElement('div',{className:'row',style:{marginBottom:3}},
-          React.createElement('span',{style:{color:'#cbd5e1',fontSize:12}},cat),
-          React.createElement('span',{style:{color:'#f1f5f9',fontWeight:700,fontSize:12}},BRL(val))
-        ),
-        React.createElement('div',{className:'bar-wrap',style:{height:4}},
-          React.createElement('div',{className:'bar',style:{background:CORES[cat]||'#475569',height:4,width:`${(val/top[0][1]*100).toFixed(0)}%`}})
-        )
-      ))
-    )
-  );
+  let html=`
+  <div class="card" style="background:linear-gradient(135deg,${sem.c},${sem.c}cc);border:none">
+    <div class="row">
+      <div><div style="color:rgba(255,255,255,.7);font-size:11px">JULHO 2026</div>
+        <div style="color:#fff;font-size:24px;font-weight:800">${sem.t}</div>
+        <div style="color:rgba(255,255,255,.7);font-size:12px">Gasto ${pct.toFixed(0)}% da receita</div>
+      </div>
+      <div style="text-align:right">
+        <div style="color:rgba(255,255,255,.7);font-size:11px">SOBRA PREVISTA</div>
+        <div style="color:#fff;font-size:18px;font-weight:800">${BRL(rec-desp)}</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card" style="margin-bottom:0"><div style="color:#64748b;font-size:10px;margin-bottom:3px">Saldo Sistema</div><div style="color:#60a5fa;font-weight:800;font-size:15px">${BRL(SALDOS.sistema)}</div></div>
+    <div class="card" style="margin-bottom:0"><div style="color:#64748b;font-size:10px;margin-bottom:3px">Saldo ITAÚ</div><div style="color:#818cf8;font-weight:800;font-size:15px">${BRL(SALDOS.banco)}</div></div>
+    <div class="card" style="margin-bottom:0"><div style="color:#64748b;font-size:10px;margin-bottom:3px">Disponível</div><div style="color:#4ade80;font-weight:800;font-size:15px">${BRL(SALDOS.disponivel)}</div></div>
+    <div class="card" style="margin-bottom:0"><div style="color:#64748b;font-size:10px;margin-bottom:3px">A Pagar</div><div style="color:#f87171;font-weight:800;font-size:15px">${BRL(SALDOS.desp_pagar)}</div></div>
+  </div>
+  <div style="height:10px"></div>
+  <div class="card">
+    <div style="color:#94a3b8;font-size:11px;font-weight:600;margin-bottom:10px">CARTÕES DE CRÉDITO</div>
+    ${[{n:'VISA',u:SALDOS.visa_usado,l:SALDOS.visa_limite},{n:'MASTER',u:SALDOS.master_usado,l:SALDOS.master_limite}].map((c,i)=>{
+      const p=c.u/c.l*100;
+      return`<div style="${i===0?'margin-bottom:12px':''}">
+        <div class="row" style="margin-bottom:4px">
+          <span style="color:#e2e8f0;font-size:13px;font-weight:600">${c.n}</span>
+          <span style="color:#f1f5f9;font-size:12px">${BRL(c.u)} / ${BRL(c.l)}</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" style="background:${p>80?'#ef4444':p>60?'#f59e0b':'#22c55e'};width:${Math.min(p,100)}%"></div></div>
+        <div style="color:#64748b;font-size:10px;margin-top:2px">Disponível: ${BRL(c.l-c.u)}</div>
+      </div>`;}).join('')}
+  </div>
+  <div class="card">
+    <div style="color:#94a3b8;font-size:11px;font-weight:600;margin-bottom:8px">JUL/2026 — RECEITAS vs DESPESAS</div>
+    <div class="grid2" style="margin-bottom:8px">
+      <div style="text-align:center"><div style="color:#64748b;font-size:10px">RECEITAS</div><div style="color:#4ade80;font-weight:800;font-size:15px">${BRL(rec)}</div></div>
+      <div style="text-align:center"><div style="color:#64748b;font-size:10px">DESPESAS</div><div style="color:#f87171;font-weight:800;font-size:15px">${BRL(desp)}</div></div>
+    </div>
+    <div class="bar-bg" style="height:8px"><div class="bar-fill" style="background:#ef4444;height:8px;width:${Math.min(pct,100)}%"></div></div>
+  </div>
+  <div class="card">
+    <div style="color:#94a3b8;font-size:11px;font-weight:600;margin-bottom:10px">TOP GASTOS — JUL</div>
+    ${top.map(([cat,val])=>`
+    <div style="margin-bottom:10px">
+      <div class="row" style="margin-bottom:3px">
+        <span style="color:#cbd5e1;font-size:12px">${cat}</span>
+        <span style="color:#f1f5f9;font-weight:700;font-size:12px">${BRL(val)}</span>
+      </div>
+      <div class="bar-bg" style="height:4px"><div class="bar-fill" style="background:${CORES[cat]||'#475569'};height:4px;width:${(val/maxTop*100).toFixed(0)}%"></div></div>
+    </div>`).join('')}
+  </div>`;
+  document.getElementById('tela-cockpit').innerHTML=html;
 }
 
 // ── LANÇAR ────────────────────────────────────────────────────────────────
-function Lancar({onSalvar,setToast}){
+function renderLancar(){
   const hoje=new Date();
   const dd=String(hoje.getDate()).padStart(2,'0'),mm=String(hoje.getMonth()+1).padStart(2,'0'),yyyy=hoje.getFullYear();
-  const [f,setF]=useState({tipo:'DESPESA',data:`${dd}/${mm}/${yyyy}`,cat:'ALIMENTAÇÃO',subcat:'MERCADO',destino:'HORTIFRUTI',valor:'',hist:''});
-  const set=(k,v)=>setF(p=>({...p,[k]:v}));
-  const subcats=CAT_SUB[f.cat]||[];
+  const subcatsOpts=CAT_SUB['ALIMENTAÇÃO'].map(s=>`<option>${s}</option>`).join('');
+  const catsOpts=CATEGORIAS.map(c=>`<option>${c}</option>`).join('');
 
-  const salvar=()=>{
-    if(!f.valor||isNaN(parseFloat(f.valor))){setToast('⚠️ Digite o valor!');setTimeout(()=>setToast(''),2000);return;}
-    const[d,m,y]=f.data.split('/');
-    onSalvar({...f,valor:parseFloat(f.valor),mes:`${m}/${y}`,banco:'ITAU',status:'',_novo:true,_id:Date.now()});
-    setToast('✅ Lançado com sucesso!');
-    setTimeout(()=>setToast(''),2000);
-    setF(p=>({...p,valor:'',hist:''}));
-  };
+  document.getElementById('tela-lancar').innerHTML=`
+  <div class="card">
+    <div class="grid2" style="margin-bottom:12px">
+      <button id="lan-desp" onclick="setTipoLan('DESPESA')" class="btn btn-red" style="margin-bottom:0">💸 Despesa</button>
+      <button id="lan-rec" onclick="setTipoLan('RECEITA')" class="btn" style="background:#1e293b;margin-bottom:0">💰 Receita</button>
+    </div>
+    <label class="lbl">Data</label>
+    <input id="lan-data" class="inp" value="${dd}/${mm}/${yyyy}" placeholder="DD/MM/AAAA">
+    <label class="lbl">Categoria</label>
+    <select id="lan-cat" class="inp" onchange="atualizarSubcatsLan()">${catsOpts}</select>
+    <label class="lbl">Sub-Categoria</label>
+    <select id="lan-subcat" class="inp">${subcatsOpts}</select>
+    <label class="lbl">Destino / Origem</label>
+    <input id="lan-destino" class="inp" list="dest-list" placeholder="Ex: HORTIFRUTI" value="HORTIFRUTI">
+    <label class="lbl">Valor (R$)</label>
+    <input id="lan-valor" type="number" inputmode="decimal" class="inp" placeholder="0,00" style="font-size:20px;font-weight:700;color:#f87171">
+    <label class="lbl">Histórico / Observação</label>
+    <input id="lan-hist" class="inp" placeholder="Descrição opcional" style="margin-bottom:12px">
+    <button onclick="lancarDespesa()" class="btn btn-red">💸 Lançar Despesa</button>
+  </div>`;
 
-  return React.createElement('div',null,
-    React.createElement('div',{className:'card'},
-      // Tipo
-      React.createElement('div',{className:'grid2',style:{marginBottom:12}},
-        ...['DESPESA','RECEITA'].map(t=>React.createElement('button',{key:t,className:'btn',style:{background:f.tipo===t?(t==='DESPESA'?'#dc2626':'#16a34a'):'#1e293b',marginBottom:0},onClick:()=>set('tipo',t)},t==='DESPESA'?'💸 Despesa':'💰 Receita'))
-      ),
-      // Data
-      React.createElement('label',{className:'lbl'},'Data'),
-      React.createElement('input',{className:'inp',value:f.data,onChange:e=>set('data',e.target.value),placeholder:'DD/MM/AAAA',type:'text'}),
-      // Categoria
-      React.createElement('label',{className:'lbl'},'Categoria'),
-      React.createElement('select',{className:'inp',value:f.cat,onChange:e=>{set('cat',e.target.value);set('subcat',CAT_SUB[e.target.value]?.[0]||'');}},
-        CATEGORIAS.map(c=>React.createElement('option',{key:c},c))
-      ),
-      // Sub-categoria
-      React.createElement('label',{className:'lbl'},'Sub-Categoria'),
-      React.createElement('select',{className:'inp',value:f.subcat,onChange:e=>set('subcat',e.target.value)},
-        subcats.map(s=>React.createElement('option',{key:s},s))
-      ),
-      // Destino
-      React.createElement('label',{className:'lbl'},'Destino / Origem'),
-      React.createElement('input',{className:'inp',value:f.destino,onChange:e=>set('destino',e.target.value),list:'dest-list',placeholder:'Ex: HORTIFRUTI'}),
-      React.createElement('datalist',{id:'dest-list'},DESTINOS_COMUNS.map(d=>React.createElement('option',{key:d,value:d}))),
-      // Valor
-      React.createElement('label',{className:'lbl'},'Valor (R$)'),
-      React.createElement('input',{className:'inp',type:'number',inputMode:'decimal',value:f.valor,onChange:e=>set('valor',e.target.value),placeholder:'0,00',style:{fontSize:20,fontWeight:700,color:f.tipo==='DESPESA'?'#f87171':'#4ade80'}}),
-      // Histórico
-      React.createElement('label',{className:'lbl'},'Histórico / Observação'),
-      React.createElement('input',{className:'inp',value:f.hist,onChange:e=>set('hist',e.target.value),placeholder:'Descrição opcional',style:{marginBottom:0}}),
-      React.createElement('div',{style:{height:12}}),
-      React.createElement('button',{className:'btn',style:{background:f.tipo==='DESPESA'?'#dc2626':'#16a34a',marginBottom:0},onClick:salvar},
-        `${f.tipo==='DESPESA'?'💸':'💰'} Lançar ${f.tipo==='DESPESA'?'Despesa':'Receita'}`
-      )
-    )
-  );
+  // Seta categoria inicial
+  document.getElementById('lan-cat').value='ALIMENTAÇÃO';
 }
 
-// ── LANÇAMENTOS ───────────────────────────────────────────────────────────
-function Lancamentos({lancamentos,onEditar,onExcluir,novos}){
-  const [busca,setBusca]=useState('');
-  const [filtroMes,setFiltroMes]=useState('Todos');
-  const meses=['Todos',...new Set(lancamentos.map(l=>l.mes))].sort((a,b)=>a==='Todos'?-1:b==='Todos'?1:0);
-  const novoIds=new Set((novos||[]).map(l=>l._id));
+let tipoLan='DESPESA';
+function setTipoLan(t){
+  tipoLan=t;
+  document.getElementById('lan-desp').style.background=t==='DESPESA'?'#dc2626':'#1e293b';
+  document.getElementById('lan-rec').style.background=t==='RECEITA'?'#16a34a':'#1e293b';
+  const val=document.getElementById('lan-valor');
+  if(val)val.style.color=t==='DESPESA'?'#f87171':'#4ade80';
+  const btn=document.querySelector('#tela-lancar .btn:last-child');
+  if(btn){btn.className='btn '+(t==='DESPESA'?'btn-red':'btn-green');btn.innerHTML=(t==='DESPESA'?'💸 Lançar Despesa':'💰 Lançar Receita');}
+}
 
-  const filtrado=lancamentos.filter(l=>
-    (filtroMes==='Todos'||l.mes===filtroMes)&&
-    (!busca||l.destino.toLowerCase().includes(busca.toLowerCase())||l.hist.toLowerCase().includes(busca.toLowerCase()))
+function atualizarSubcatsLan(){
+  const cat=document.getElementById('lan-cat').value;
+  const sub=document.getElementById('lan-subcat');
+  if(sub)sub.innerHTML=(CAT_SUB[cat]||[]).map(s=>`<option>${s}</option>`).join('');
+}
+
+function lancarDespesa(){
+  const data=document.getElementById('lan-data').value;
+  const cat=document.getElementById('lan-cat').value;
+  const subcat=document.getElementById('lan-subcat').value;
+  const destino=document.getElementById('lan-destino').value;
+  const valor=parseFloat(document.getElementById('lan-valor').value);
+  const hist=document.getElementById('lan-hist').value;
+  if(!valor||isNaN(valor)){toast('⚠️ Digite o valor!','#dc2626');return;}
+  if(!destino){toast('⚠️ Digite o destino!','#dc2626');return;}
+  const[d,m,y]=data.split('/');
+  const novo={tipo:tipoLan,data,mes:`${m}/${y}`,destino,valor,banco:'ITAU',subcat,cat,hist,status:'',_novo:true,_id:Date.now()};
+  DB.lancamentos.push(novo);
+  DB.novos.push(novo);
+  salvar();
+  atualizarHeader();
+  toast('✅ Lançado com sucesso!');
+  document.getElementById('lan-valor').value='';
+  document.getElementById('lan-hist').value='';
+}
+
+// ── EXTRATO ───────────────────────────────────────────────────────────────
+let filtroBusca='',filtroMesExt='Todos';
+
+function renderExtrato(){
+  const meses=['Todos',...new Set(DB.lancamentos.map(l=>l.mes))].sort((a,b)=>a==='Todos'?-1:b==='Todos'?1:0);
+  const novosIds=new Set(DB.novos.map(l=>l._id));
+
+  const filtrado=DB.lancamentos.filter(l=>
+    (filtroMesExt==='Todos'||l.mes===filtroMesExt)&&
+    (!filtroBusca||l.destino.toLowerCase().includes(filtroBusca.toLowerCase())||l.hist.toLowerCase().includes(filtroBusca.toLowerCase()))
   ).sort((a,b)=>b.data.split('/').reverse().join('')-a.data.split('/').reverse().join(''));
 
-  return React.createElement('div',null,
-    React.createElement('input',{className:'inp',value:busca,onChange:e=>setBusca(e.target.value),placeholder:'🔍 Buscar destino ou histórico...'}),
-    React.createElement('div',{style:{display:'flex',gap:6,overflowX:'auto',paddingBottom:8,marginBottom:10}},
-      meses.map(m=>React.createElement('button',{key:m,className:`chip${filtroMes===m?' active':''}`,onClick:()=>setFiltroMes(m)},m==='Todos'?'Todos':fmtMes(m)))
-    ),
-    ...filtrado.map((l,i)=>{
-      const isNovo=novoIds.has(l._id);
-      return React.createElement('div',{key:l._id||i,className:'card',style:{padding:'10px 12px',marginBottom:8}},
-        React.createElement('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start'}},
-          React.createElement('div',{style:{flex:1}},
-            React.createElement('div',{style:{display:'flex',gap:6,alignItems:'center',marginBottom:3}},
-              React.createElement('span',{style:{color:'#e2e8f0',fontWeight:700,fontSize:13}},l.destino),
-              isNovo&&React.createElement('span',{className:'tag',style:{background:'#16a34a',color:'#fff'}},'NOVO')
-            ),
-            React.createElement('div',{style:{color:'#64748b',fontSize:11}},`${l.data} · ${l.cat}`),
-            l.hist&&React.createElement('div',{style:{color:'#475569',fontSize:11,marginTop:2,fontStyle:'italic'}},l.hist)
-          ),
-          React.createElement('div',{style:{textAlign:'right',marginLeft:8}},
-            React.createElement('div',{style:{color:l.tipo==='RECEITA'?'#4ade80':'#f87171',fontWeight:800,fontSize:14}},
-              `${l.tipo==='RECEITA'?'+':'-'}${BRL(l.valor)}`
-            ),
-            React.createElement('div',{style:{display:'flex',gap:4,marginTop:6,justifyContent:'flex-end'}},
-              React.createElement('button',{className:'btn-sm',style:{background:'#1e293b',color:'#94a3b8'},onClick:()=>onEditar(l)},'✏️'),
-              React.createElement('button',{className:'btn-sm',style:{background:'#450a0a',color:'#f87171'},onClick:()=>onExcluir(l._id||i)},'🗑️')
-            )
-          )
-        )
-      );
-    }),
-    filtrado.length===0&&React.createElement('div',{style:{textAlign:'center',color:'#475569',padding:40,fontSize:14}},'Nenhum lançamento encontrado')
-  );
+  const chipsHtml=meses.map(m=>`<button class="chip${filtroMesExt===m?' ativo':''}" onclick="setFiltroMes('${m}')">${m==='Todos'?'Todos':fmtMes(m)}</button>`).join('');
+
+  const itensHtml=filtrado.length===0
+    ?'<div style="text-align:center;color:#475569;padding:40px;font-size:14px">Nenhum lançamento encontrado</div>'
+    :filtrado.map((l,i)=>{
+      const idx=DB.lancamentos.indexOf(l);
+      const isNovo=novosIds.has(l._id);
+      return`<div class="card" style="padding:10px 12px;margin-bottom:8px">
+        <div class="row">
+          <div style="flex:1">
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px">
+              <span style="color:#e2e8f0;font-weight:700;font-size:13px">${l.destino}</span>
+              ${isNovo?'<span class="tag" style="background:#16a34a;color:#fff">NOVO</span>':''}
+            </div>
+            <div style="color:#64748b;font-size:11px">${l.data} · ${l.cat}</div>
+            ${l.hist?`<div style="color:#475569;font-size:11px;margin-top:2px;font-style:italic">${l.hist}</div>`:''}
+          </div>
+          <div style="text-align:right;margin-left:8px">
+            <div style="color:${l.tipo==='RECEITA'?'#4ade80':'#f87171'};font-weight:800;font-size:14px">${l.tipo==='RECEITA'?'+':'-'}${BRL(l.valor)}</div>
+            <div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end">
+              <button class="btn-sm" style="background:#1e293b;color:#94a3b8" onclick="abrirEditar(${idx})">✏️</button>
+              <button class="btn-sm" style="background:#450a0a;color:#f87171" onclick="excluir(${idx})">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+  document.getElementById('tela-extrato').innerHTML=`
+    <input class="inp" placeholder="🔍 Buscar destino ou histórico..." oninput="setBusca(this.value)" value="${filtroBusca}">
+    <div class="chips">${chipsHtml}</div>
+    ${itensHtml}`;
+}
+
+function setBusca(v){filtroBusca=v;renderExtrato();}
+function setFiltroMes(m){filtroMesExt=m;renderExtrato();}
+
+function excluir(idx){
+  if(!confirm('Excluir este lançamento?'))return;
+  const l=DB.lancamentos[idx];
+  DB.lancamentos.splice(idx,1);
+  DB.novos=DB.novos.filter(n=>n._id!==l._id);
+  salvar();atualizarHeader();renderExtrato();
+  toast('🗑️ Lançamento excluído');
+}
+
+// ── EDITAR ────────────────────────────────────────────────────────────────
+function abrirEditar(idx){
+  editIdx=idx;
+  const l=DB.lancamentos[idx];
+  const catsOpts=CATEGORIAS.map(c=>`<option${c===l.cat?' selected':''}>${c}</option>`).join('');
+  document.getElementById('edit-cat').innerHTML=catsOpts;
+  atualizarSubcatsEdit(l.subcat);
+  document.getElementById('edit-data').value=l.data;
+  document.getElementById('edit-destino').value=l.destino;
+  document.getElementById('edit-valor').value=l.valor;
+  document.getElementById('edit-hist').value=l.hist||'';
+  setTipoEdit(l.tipo);
+  document.getElementById('modal-edit').style.display='flex';
+}
+
+function setTipoEdit(t){
+  document.getElementById('edit-desp').style.background=t==='DESPESA'?'#dc2626':'#1e293b';
+  document.getElementById('edit-rec').style.background=t==='RECEITA'?'#16a34a':'#1e293b';
+  document.getElementById('edit-valor').style.color=t==='DESPESA'?'#f87171':'#4ade80';
+  document.getElementById('edit-desp').dataset.sel=t==='DESPESA'?'1':'';
+  document.getElementById('edit-rec').dataset.sel=t==='RECEITA'?'1':'';
+}
+
+function atualizarSubcatsEdit(selVal){
+  const cat=document.getElementById('edit-cat').value;
+  const sub=document.getElementById('edit-subcat');
+  sub.innerHTML=(CAT_SUB[cat]||[]).map(s=>`<option${s===selVal?' selected':''}>${s}</option>`).join('');
+}
+
+function salvarEdicao(){
+  const tipo=document.getElementById('edit-rec').dataset.sel?'RECEITA':'DESPESA';
+  const data=document.getElementById('edit-data').value;
+  const cat=document.getElementById('edit-cat').value;
+  const subcat=document.getElementById('edit-subcat').value;
+  const destino=document.getElementById('edit-destino').value;
+  const valor=parseFloat(document.getElementById('edit-valor').value)||0;
+  const hist=document.getElementById('edit-hist').value;
+  const[d,m,y]=data.split('/');
+  const l=DB.lancamentos[editIdx];
+  Object.assign(l,{tipo,data,mes:`${m}/${y}`,cat,subcat,destino,valor,hist});
+  const ni=DB.novos.findIndex(n=>n._id===l._id);
+  if(ni>=0)DB.novos[ni]={...l};
+  salvar();atualizarHeader();
+  fecharModal('modal-edit');
+  renderExtrato();
+  toast('✅ Atualizado!');
 }
 
 // ── REAL X ORÇADO ─────────────────────────────────────────────────────────
-function RealXOrcado({lancamentos}){
-  const [mesIdx,setMesIdx]=useState(6);
-  const mesKey=MESES_K[mesIdx];
-  const mesNum=String(mesIdx+1).padStart(2,'0');
+let mesIdxRXO=6;
+function renderRXO(){
+  const mesKey=MESES_K[mesIdxRXO];
+  const mesNum=String(mesIdxRXO+1).padStart(2,'0');
   const mesFilter=`${mesNum}/2026`;
-  const doMes=lancamentos.filter(l=>l.mes===mesFilter);
+  const doMes=DB.lancamentos.filter(l=>l.mes===mesFilter);
   const realCat={};
   doMes.forEach(l=>{const v=l.tipo==='RECEITA'?l.valor:-l.valor;realCat[l.cat]=(realCat[l.cat]||0)+v;});
   const orcCat={};
-  ORCAMENTO.forEach(o=>{const v=o.valores[mesKey]||0;if(v!==0)orcCat[o.cat]=(orcCat[o.cat]||0)+v;});
-  const allCats=[...new Set([...Object.keys(realCat),...Object.keys(orcCat)])].filter(c=>c&&c!=='RECEITAS'&&c!=='DESPESAS');
+  ORC.forEach(o=>{const v=o.v[mesKey]||0;if(v!==0)orcCat[o.cat]=(orcCat[o.cat]||0)+v;});
+  const allCats=[...new Set([...Object.keys(realCat),...Object.keys(orcCat)])].filter(c=>c);
   const totalOrc=Object.values(orcCat).reduce((s,v)=>s+v,0);
   const totalReal=Object.values(realCat).reduce((s,v)=>s+v,0);
-  const chartData=allCats.map(cat=>({name:cat.length>10?cat.slice(0,10)+'…':cat,orc:Math.abs(orcCat[cat]||0),real:Math.abs(realCat[cat]||0)})).sort((a,b)=>b.orc-a.orc).slice(0,8);
 
-  return React.createElement('div',null,
-    React.createElement('div',{style:{display:'flex',gap:4,overflowX:'auto',paddingBottom:8,marginBottom:10}},
-      MESES_K.map((m,i)=>React.createElement('button',{key:m,className:`chip${mesIdx===i?' active':''}`,onClick:()=>setMesIdx(i)},MESES_L[i+1]))
-    ),
-    React.createElement('div',{className:'grid3',style:{marginBottom:10}},
-      ...[{l:'Orçado',v:totalOrc,c:'#60a5fa'},{l:'Realizado',v:totalReal,c:'#4ade80'},{l:'Variação',v:totalReal-totalOrc,c:totalReal-totalOrc>0?'#f87171':'#4ade80'}]
-        .map((s,i)=>React.createElement('div',{key:i,className:'card',style:{marginBottom:0,textAlign:'center'}},
-          React.createElement('div',{style:{color:'#64748b',fontSize:9,marginBottom:2}},s.l),
-          React.createElement('div',{style:{color:s.c,fontWeight:800,fontSize:12}},BRL(s.v))
-        ))
-    ),
-    React.createElement('div',{className:'card'},
-      React.createElement('div',{style:{color:'#94a3b8',fontSize:11,fontWeight:600,marginBottom:10}},`ORÇADO vs REALIZADO — ${MESES_L[mesIdx+1]}/2026`),
-      React.createElement(ResponsiveContainer,{width:'100%',height:200},
-        React.createElement(BarChart,{data:chartData,layout:'vertical',margin:{left:0,right:10}},
-          React.createElement(XAxis,{type:'number',tick:{fill:'#475569',fontSize:9},tickFormatter:v=>`${(v/1000).toFixed(0)}k`,axisLine:false,tickLine:false}),
-          React.createElement(YAxis,{type:'category',dataKey:'name',tick:{fill:'#94a3b8',fontSize:9},width:70,axisLine:false,tickLine:false}),
-          React.createElement(Tooltip,{formatter:v=>BRL(v),contentStyle:{background:'#1e293b',border:'none',borderRadius:8,color:'#f1f5f9',fontSize:11}}),
-          React.createElement(Bar,{dataKey:'orc',fill:'#1565c0',radius:[0,4,4,0],name:'Orçado'}),
-          React.createElement(Bar,{dataKey:'real',fill:'#16a34a',radius:[0,4,4,0],name:'Realizado'})
-        )
-      )
-    ),
-    React.createElement('div',{className:'card'},
-      React.createElement('div',{style:{color:'#94a3b8',fontSize:11,fontWeight:600,marginBottom:10}},'DETALHE POR CATEGORIA'),
-      ...allCats.filter(c=>orcCat[c]||realCat[c]).map((cat,i)=>{
-        const orc=orcCat[cat]||0,real=realCat[cat]||0,diff=real-orc;
-        const acima=diff>0&&orc<0;
-        const pct=orc!==0?(diff/Math.abs(orc)*100):0;
-        return React.createElement('div',{key:i,style:{borderBottom:'1px solid #1e293b',paddingBottom:8,marginBottom:8}},
-          React.createElement('div',{className:'row',style:{marginBottom:3}},
-            React.createElement('span',{style:{color:'#e2e8f0',fontSize:12,fontWeight:600}},cat),
-            React.createElement('span',{style:{color:acima?'#f87171':'#4ade80',fontSize:11,fontWeight:700}},`${pct>0?'+':''}${pct.toFixed(1)}%`)
-          ),
-          React.createElement('div',{className:'grid3'},
-            React.createElement('div',{style:{color:'#64748b',fontSize:10}},'Orc: ',React.createElement('span',{style:{color:'#94a3b8'}},BRL(Math.abs(orc)))),
-            React.createElement('div',{style:{color:'#64748b',fontSize:10}},'Real: ',React.createElement('span',{style:{color:'#f1f5f9'}},BRL(Math.abs(real)))),
-            React.createElement('div',{style:{color:'#64748b',fontSize:10}},'Dif: ',React.createElement('span',{style:{color:acima?'#f87171':'#4ade80'}},BRL(Math.abs(diff))))
-          )
-        );
-      })
-    )
-  );
+  const chipsHtml=MESES_K.map((m,i)=>`<button class="chip${mesIdxRXO===i?' ativo':''}" onclick="setMesRXO(${i})">${MESES_L[i+1]}</button>`).join('');
+
+  const catsHtml=allCats.filter(c=>orcCat[c]||realCat[c]).map(cat=>{
+    const orc=orcCat[cat]||0,real=realCat[cat]||0,diff=real-orc;
+    const acima=diff>0&&orc<0;
+    const pct=orc!==0?diff/Math.abs(orc)*100:0;
+    return`<div style="border-bottom:1px solid #1e293b;padding-bottom:8px;margin-bottom:8px">
+      <div class="row" style="margin-bottom:3px">
+        <span style="color:#e2e8f0;font-size:12px;font-weight:600">${cat}</span>
+        <span style="color:${acima?'#f87171':'#4ade80'};font-size:11px;font-weight:700">${pct>0?'+':''}${pct.toFixed(1)}%</span>
+      </div>
+      <div class="grid3" style="margin-bottom:0">
+        <div style="color:#64748b;font-size:10px">Orc: <span style="color:#94a3b8">${BRL(Math.abs(orc))}</span></div>
+        <div style="color:#64748b;font-size:10px">Real: <span style="color:#f1f5f9">${BRL(Math.abs(real))}</span></div>
+        <div style="color:#64748b;font-size:10px">Dif: <span style="color:${acima?'#f87171':'#4ade80'}">${BRL(Math.abs(diff))}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('tela-rxo').innerHTML=`
+    <div class="chips">${chipsHtml}</div>
+    <div class="grid3">
+      <div class="card" style="margin-bottom:0;text-align:center"><div style="color:#64748b;font-size:9px;margin-bottom:2px">Orçado</div><div style="color:#60a5fa;font-weight:800;font-size:12px">${BRL(Math.abs(totalOrc))}</div></div>
+      <div class="card" style="margin-bottom:0;text-align:center"><div style="color:#64748b;font-size:9px;margin-bottom:2px">Realizado</div><div style="color:#4ade80;font-weight:800;font-size:12px">${BRL(Math.abs(totalReal))}</div></div>
+      <div class="card" style="margin-bottom:0;text-align:center"><div style="color:#64748b;font-size:9px;margin-bottom:2px">Variação</div><div style="color:${totalReal>totalOrc&&totalOrc<0?'#f87171':'#4ade80'};font-weight:800;font-size:12px">${BRL(Math.abs(totalReal-totalOrc))}</div></div>
+    </div>
+    <div style="height:10px"></div>
+    <div class="card">${catsHtml}</div>`;
 }
 
-// ── MODAL EDITAR ──────────────────────────────────────────────────────────
-function ModalEditar({lanc,onSalvar,onFechar}){
-  const [f,setF]=useState({...lanc,valor:String(lanc.valor)});
-  const set=(k,v)=>setF(p=>({...p,[k]:v}));
-  const subcats=CAT_SUB[f.cat]||[];
+function setMesRXO(i){mesIdxRXO=i;renderRXO();}
 
-  return React.createElement('div',{className:'modal-overlay'},
-    React.createElement('div',{className:'modal-box'},
-      React.createElement('div',{className:'modal-handle'}),
-      React.createElement('div',{className:'row',style:{marginBottom:16}},
-        React.createElement('h3',{style:{color:'#f1f5f9',fontSize:16,fontWeight:700}},'✏️ Editar Lançamento'),
-        React.createElement('button',{className:'btn-sm btn-gray',onClick:onFechar},'Cancelar')
-      ),
-      React.createElement('div',{className:'grid2',style:{marginBottom:10}},
-        ...['DESPESA','RECEITA'].map(t=>React.createElement('button',{key:t,className:'btn',style:{background:f.tipo===t?(t==='DESPESA'?'#dc2626':'#16a34a'):'#1e293b',marginBottom:0},onClick:()=>set('tipo',t)},t==='DESPESA'?'💸':'💰',` ${t}`))
-      ),
-      React.createElement('label',{className:'lbl'},'Data'),
-      React.createElement('input',{className:'inp',value:f.data,onChange:e=>set('data',e.target.value)}),
-      React.createElement('label',{className:'lbl'},'Categoria'),
-      React.createElement('select',{className:'inp',value:f.cat,onChange:e=>{set('cat',e.target.value);set('subcat',CAT_SUB[e.target.value]?.[0]||'');}},CATEGORIAS.map(c=>React.createElement('option',{key:c},c))),
-      React.createElement('label',{className:'lbl'},'Sub-Categoria'),
-      React.createElement('select',{className:'inp',value:f.subcat,onChange:e=>set('subcat',e.target.value)},subcats.map(s=>React.createElement('option',{key:s},s))),
-      React.createElement('label',{className:'lbl'},'Destino / Origem'),
-      React.createElement('input',{className:'inp',value:f.destino,onChange:e=>set('destino',e.target.value)}),
-      React.createElement('label',{className:'lbl'},'Valor (R$)'),
-      React.createElement('input',{className:'inp',type:'number',value:f.valor,onChange:e=>set('valor',e.target.value),style:{fontSize:18,fontWeight:700,color:f.tipo==='DESPESA'?'#f87171':'#4ade80'}}),
-      React.createElement('label',{className:'lbl'},'Histórico'),
-      React.createElement('input',{className:'inp',value:f.hist,onChange:e=>set('hist',e.target.value),style:{marginBottom:12}}),
-      React.createElement('button',{className:'btn btn-blue',onClick:()=>onSalvar({...f,valor:parseFloat(f.valor)||0})},'💾 Salvar Alterações')
-    )
-  );
+// ── EXPORTAR ──────────────────────────────────────────────────────────────
+function abrirExportar(){
+  const novos=DB.novos||[];
+  const lista=document.getElementById('exp-novos-lista');
+  if(novos.length===0){
+    lista.innerHTML='<span style="color:#64748b">Nenhum lançamento novo para exportar.</span>';
+  } else {
+    lista.innerHTML=novos.map(l=>`<div style="margin-bottom:4px">${l.data} | ${l.destino} | ${l.tipo} | ${BRL(l.valor)}</div>`).join('');
+  }
+  document.getElementById('json-preview').textContent=JSON.stringify(DB).slice(0,200)+'...';
+  setAbaExp('planilha');
+  document.getElementById('modal-exp').style.display='flex';
 }
 
-// ── MODAL EXPORTAR ────────────────────────────────────────────────────────
-function ModalExportar({novos,lancamentos,onLimparNovos,onFechar}){
-  const [aba,setAba]=useState('planilha');
-  const [copiado,setCopiado]=useState(false);
-
-  const copiar=txt=>{
-    try{navigator.clipboard.writeText(txt).then(()=>{setCopiado(true);setTimeout(()=>setCopiado(false),2500);});}
-    catch{const el=document.createElement('textarea');el.value=txt;el.style.cssText='position:fixed;opacity:0';document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);setCopiado(true);setTimeout(()=>setCopiado(false),2500);}
-  };
-
-  const gerarCSV=()=>{
-    const h='TIPO DE MOVIMENTO\tDATA\tDESTINO /ORIGEM\tVALOR\tBANCO\tSUB CATEGORIA\tCATEGORIA\tHISTORICO\tSTATUS\tMÊS/ANO\tANO';
-    const ls=novos.map(l=>{const[d,m,y]=l.data.split('/');return[l.tipo,l.data,l.destino,l.valor.toFixed(2).replace('.',','),'ITAU',l.subcat,l.cat,l.hist||'','',`${m}/${y}`,y].join('\t');});
-    return[h,...ls].join('\n');
-  };
-
-  const jsonB=JSON.stringify({lancamentos,novos,exportados:[]});
-
-  return React.createElement('div',{className:'modal-overlay'},
-    React.createElement('div',{className:'modal-box'},
-      React.createElement('div',{className:'modal-handle'}),
-      React.createElement('h2',{style:{color:'#f1f5f9',fontSize:17,fontWeight:700,marginBottom:12}},'📤 Exportar / Backup'),
-      React.createElement('div',{className:'grid2',style:{marginBottom:14}},
-        ...['planilha','backup'].map(t=>React.createElement('button',{key:t,className:'btn',style:{background:aba===t?'#1565c0':'#0f172a',border:'1px solid #334155',marginBottom:0},onClick:()=>{setAba(t);setCopiado(false);}},t==='planilha'?'📋 Para Planilha':'💾 Backup JSON'))
-      ),
-      aba==='planilha'&&React.createElement('div',null,
-        React.createElement('div',{className:'card',style:{marginBottom:10}},
-          React.createElement('div',{style:{color:'#64748b',fontSize:11,marginBottom:6,fontWeight:600}},'COMO IMPORTAR NA PLANILHA:'),
-          React.createElement('div',{style:{color:'#cbd5e1',fontSize:13,lineHeight:1.8}},
-            '1. Toque em Copiar CSV abaixo\n2. Abra a planilha no computador\n3. Vá na aba ENTRADA DE RECEITAS E DESPESAS\n4. Cole na primeira linha vazia (Ctrl+V)\n5. Execute a macro ImportarDoApp'
-            .split('\n').map((t,i)=>React.createElement('div',{key:i},t))
-          )
-        ),
-        novos.length===0
-          ?React.createElement('div',{style:{textAlign:'center',color:'#64748b',padding:20,fontSize:13}},'Nenhum lançamento novo para exportar')
-          :React.createElement('div',null,
-            React.createElement('div',{className:'card',style:{marginBottom:10,maxHeight:120,overflowY:'auto'}},
-              novos.map((l,i)=>React.createElement('div',{key:i,style:{color:'#94a3b8',fontSize:12,marginBottom:4}},`${l.data} | ${l.destino} | ${l.tipo} | ${BRL(l.valor)}`))
-            ),
-            React.createElement('button',{className:'btn',style:{background:copiado?'#15803d':'#16a34a',marginBottom:8},onClick:()=>copiar(gerarCSV())},copiado?'✅ Copiado! Cole na planilha':'📋 Copiar CSV'),
-            React.createElement('button',{className:'btn',style:{background:'#450a0a',color:'#f87171',marginBottom:0},onClick:()=>{onLimparNovos();onFechar();}},
-              '🗑️ Marcar como exportados e limpar fila'
-            )
-          )
-      ),
-      aba==='backup'&&React.createElement('div',null,
-        React.createElement('div',{className:'card',style:{marginBottom:10}},
-          React.createElement('div',{style:{color:'#64748b',fontSize:11,marginBottom:6,fontWeight:600}},'COMO FAZER BACKUP:'),
-          ['1. Toque em Copiar JSON','2. Abra o Notes do iPhone','3. Cole e salve','4. Para restaurar: copie o JSON e use o botão Importar'].map((t,i)=>React.createElement('div',{key:i,style:{color:'#cbd5e1',fontSize:13,lineHeight:1.8}},t))
-        ),
-        React.createElement('div',{style:{background:'#0f172a',borderRadius:10,padding:10,marginBottom:10,maxHeight:80,overflowY:'auto',border:'1px solid #1e293b'}},
-          React.createElement('div',{style:{color:'#475569',fontSize:10,fontFamily:'monospace',wordBreak:'break-all'}},jsonB.slice(0,150)+'...')
-        ),
-        React.createElement('button',{className:'btn',style:{background:copiado?'#15803d':'#1565c0'},onClick:()=>copiar(jsonB)},copiado?'✅ Copiado! Salve no Notes':'📋 Copiar JSON')
-      ),
-      React.createElement('hr',{className:'sep'}),
-      React.createElement('button',{className:'btn btn-gray',onClick:onFechar},'Fechar')
-    )
-  );
+function setAbaExp(aba){
+  document.getElementById('exp-planilha').style.display=aba==='planilha'?'block':'none';
+  document.getElementById('exp-backup').style.display=aba==='backup'?'block':'none';
+  document.getElementById('tab-planilha').style.background=aba==='planilha'?'#1565c0':'#0f172a';
+  document.getElementById('tab-backup').style.background=aba==='backup'?'#1565c0':'#0f172a';
 }
 
-// ── MODAL IMPORTAR ────────────────────────────────────────────────────────
-function ModalImportar({onImportar,onFechar}){
-  const [txt,setTxt]=useState('');
-  const [erro,setErro]=useState('');
-  const confirmar=()=>{
-    try{
-      const d=JSON.parse(txt.trim());
-      const lancs=d.lancamentos||d;
-      if(!Array.isArray(lancs)){setErro('Formato inválido.');return;}
-      onImportar(d.lancamentos?d:{lancamentos:lancs,novos:[],exportados:[]});
-    }catch{setErro('JSON inválido. Cole o backup completo.');}
-  };
-  return React.createElement('div',{className:'modal-overlay'},
-    React.createElement('div',{className:'modal-box'},
-      React.createElement('div',{className:'modal-handle'}),
-      React.createElement('h2',{style:{color:'#f1f5f9',fontSize:17,fontWeight:700,marginBottom:8}},'⬆️ Importar Backup'),
-      React.createElement('p',{style:{color:'#64748b',fontSize:13,marginBottom:12}},'Abra o Notes onde salvou, copie o JSON e cole abaixo:'),
-      erro&&React.createElement('div',{style:{background:'#450a0a',border:'1px solid #dc2626',borderRadius:8,padding:10,color:'#fca5a5',fontSize:13,marginBottom:10}},erro),
-      React.createElement('textarea',{value:txt,onChange:e=>setTxt(e.target.value),placeholder:'Cole o JSON do backup aqui...',style:{width:'100%',height:150,background:'#0f172a',border:'1px solid #475569',borderRadius:10,padding:10,color:'#f1f5f9',fontSize:12,fontFamily:'monospace',resize:'none',boxSizing:'border-box',marginBottom:10}}),
-      React.createElement('button',{className:'btn',style:{background:txt.trim()?'#16a34a':'#334155',marginBottom:8},disabled:!txt.trim(),onClick:confirmar},'✅ Importar'),
-      React.createElement('button',{className:'btn btn-gray',onClick:onFechar},'Cancelar')
-    )
-  );
+function gerarCSV(){
+  const h='TIPO DE MOVIMENTO\tDATA\tDESTINO /ORIGEM\tVALOR\tBANCO\tSUB CATEGORIA\tCATEGORIA\tHISTORICO\tSTATUS\tMÊS/ANO\tANO';
+  const ls=(DB.novos||[]).map(l=>{const[d,m,y]=l.data.split('/');return[l.tipo,l.data,l.destino,l.valor.toFixed(2).replace('.',','),'ITAU',l.subcat,l.cat,l.hist||'','',`${m}/${y}`,y].join('\t');});
+  return[h,...ls].join('\n');
 }
 
-// ── APP ───────────────────────────────────────────────────────────────────
-function App(){
-  const [dados,setDados]=useState(()=>loadDados());
-  const [aba,setAba]=useState('cockpit');
-  const [toast,setToast]=useState('');
-  const [modalExp,setModalExp]=useState(false);
-  const [modalImp,setModalImp]=useState(false);
-  const [editando,setEditando]=useState(null);
-
-  useEffect(()=>saveDados(dados),[dados]);
-
-  const salvarLanc=useCallback(novo=>{
-    setDados(p=>({...p,lancamentos:[...p.lancamentos,novo],novos:[...(p.novos||[]),novo]}));
-  },[]);
-
-  const editarLanc=useCallback(lanc=>{
-    setDados(p=>({...p,
-      lancamentos:p.lancamentos.map(l=>(l._id&&l._id===lanc._id)||(!l._id&&l===editando)?lanc:l),
-      novos:(p.novos||[]).map(l=>l._id===lanc._id?lanc:l)
-    }));
-    setEditando(null);
-    setToast('✅ Lançamento atualizado!');
-    setTimeout(()=>setToast(''),2000);
-  },[editando]);
-
-  const excluirLanc=useCallback(id=>{
-    if(!window.confirm('Excluir este lançamento?'))return;
-    setDados(p=>({...p,
-      lancamentos:p.lancamentos.filter(l=>l._id!==id),
-      novos:(p.novos||[]).filter(l=>l._id!==id)
-    }));
-    setToast('🗑️ Lançamento excluído');
-    setTimeout(()=>setToast(''),2000);
-  },[]);
-
-  const limparNovos=()=>setDados(p=>({...p,novos:[]}));
-
-  const importar=d=>{setDados(d);setModalImp(false);setToast('✅ Dados importados!');setTimeout(()=>setToast(''),2000);};
-
-  const ABAS=[
-    {id:'cockpit',icon:'🏠',label:'Cockpit'},
-    {id:'lancar',icon:'➕',label:'Lançar'},
-    {id:'lancamentos',icon:'📋',label:'Extrato'},
-    {id:'realxorc',icon:'📊',label:'Real×Orc'},
-  ];
-
-  const novos=dados.novos||[];
-
-  return React.createElement('div',null,
-    // Header
-    React.createElement('div',{className:'header'},
-      React.createElement('div',{className:'row'},
-        React.createElement('div',null,
-          React.createElement('div',{style:{color:'#60a5fa',fontWeight:800,fontSize:16}},'💼 Gestão Financeira — Flávio'),
-          React.createElement('div',{style:{color:'#475569',fontSize:10}},`${dados.lancamentos.length} lançamentos · 2026${novos.length>0?` · ${novos.length} novo(s) a exportar`:''}`)
-        ),
-        React.createElement('div',{style:{display:'flex',gap:6}},
-          React.createElement('button',{onClick:()=>setModalImp(true),style:{background:'#1e293b',color:'#94a3b8',border:'none',borderRadius:10,padding:'7px 10px',cursor:'pointer',fontSize:13}},'⬆️'),
-          React.createElement('button',{onClick:()=>setModalExp(true),style:{background:novos.length>0?'#16a34a':'#1e293b',color:'#fff',border:'none',borderRadius:10,padding:'7px 10px',cursor:'pointer',fontSize:13,fontWeight:700,position:'relative'}},
-            '📤',novos.length>0&&React.createElement('span',{style:{background:'#ef4444',color:'#fff',borderRadius:'50%',fontSize:9,padding:'1px 4px',position:'absolute',top:-4,right:-4}},novos.length)
-          )
-        )
-      )
-    ),
-    // Conteúdo
-    React.createElement('div',{className:'content'},
-      aba==='cockpit'&&React.createElement(Cockpit,{lancamentos:dados.lancamentos}),
-      aba==='lancar'&&React.createElement(Lancar,{onSalvar:salvarLanc,setToast}),
-      aba==='lancamentos'&&React.createElement(Lancamentos,{lancamentos:dados.lancamentos,onEditar:setEditando,onExcluir:excluirLanc,novos:dados.novos}),
-      aba==='realxorc'&&React.createElement(RealXOrcado,{lancamentos:dados.lancamentos}),
-    ),
-    // Nav
-    React.createElement('nav',{className:'nav-bar'},
-      ABAS.map(a=>React.createElement('button',{key:a.id,className:`nav-btn${aba===a.id?' active':''}`,onClick:()=>setAba(a.id)},
-        React.createElement('span',{className:'nav-icon'},a.icon),
-        React.createElement('span',{className:'nav-label'},a.label)
-      ))
-    ),
-    // Modais e toast
-    React.createElement(Toast,{msg:toast}),
-    editando&&React.createElement(ModalEditar,{lanc:editando,onSalvar:editarLanc,onFechar:()=>setEditando(null)}),
-    modalExp&&React.createElement(ModalExportar,{novos,lancamentos:dados.lancamentos,onLimparNovos:limparNovos,onFechar:()=>setModalExp(false)}),
-    modalImp&&React.createElement(ModalImportar,{onImportar:importar,onFechar:()=>setModalImp(false)})
-  );
+function copiarTexto(txt,btnId,msgOk){
+  try{
+    navigator.clipboard.writeText(txt).then(()=>{
+      const b=document.getElementById(btnId);
+      if(b){const orig=b.innerHTML;b.innerHTML=msgOk;b.style.background='#15803d';setTimeout(()=>{b.innerHTML=orig;b.style.background='';},2500);}
+    });
+  }catch{
+    const el=document.createElement('textarea');el.value=txt;el.style.cssText='position:fixed;opacity:0';
+    document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);
+    const b=document.getElementById(btnId);
+    if(b){const orig=b.innerHTML;b.innerHTML=msgOk;b.style.background='#15803d';setTimeout(()=>{b.innerHTML=orig;b.style.background='';},2500);}
+  }
 }
 
-ReactDOM.createRoot(document.getElementById('app')).render(React.createElement(App));
+function copiarCSV(){copiarTexto(gerarCSV(),'btn-copiar-csv','✅ Copiado! Cole na planilha');}
+function copiarJSON(){copiarTexto(JSON.stringify(DB),'btn-copiar-json','✅ Copiado! Salve no Notes');}
+
+function limparNovos(){
+  if(!confirm(`Marcar ${DB.novos.length} lançamento(s) como exportados e limpar a fila?`))return;
+  DB.novos=[];salvar();atualizarHeader();fecharModal('modal-exp');
+  toast('✅ Fila limpa!');
+}
+
+// ── IMPORTAR ──────────────────────────────────────────────────────────────
+function abrirImportar(){
+  document.getElementById('imp-txt').value='';
+  document.getElementById('imp-erro').style.display='none';
+  document.getElementById('modal-imp').style.display='flex';
+}
+
+function confirmarImport(){
+  const txt=document.getElementById('imp-txt').value.trim();
+  const erro=document.getElementById('imp-erro');
+  try{
+    const d=JSON.parse(txt);
+    const lancs=d.lancamentos||d;
+    if(!Array.isArray(lancs)){erro.textContent='Formato inválido.';erro.style.display='block';return;}
+    DB.lancamentos=lancs;
+    DB.novos=d.novos||[];
+    salvar();atualizarHeader();fecharModal('modal-imp');
+    toast(`✅ ${lancs.length} lançamentos importados!`);
+    renderTela('cockpit');
+  }catch{erro.textContent='JSON inválido. Cole o backup completo.';erro.style.display='block';}
+}
+
+// ── HEADER ────────────────────────────────────────────────────────────────
+function atualizarHeader(){
+  document.getElementById('header-sub').textContent=
+    `${DB.lancamentos.length} lançamentos · 2026${DB.novos.length>0?' · '+DB.novos.length+' novo(s) a exportar':''}`;
+  const btn=document.getElementById('btn-exp');
+  btn.style.background=DB.novos.length>0?'#16a34a':'#1e293b';
+  btn.textContent=DB.novos.length>0?`📤 ${DB.novos.length}`:'📤';
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────
+function renderTela(nome){
+  if(nome==='cockpit')renderCockpit();
+  else if(nome==='lancar')renderLancar();
+  else if(nome==='extrato')renderExtrato();
+  else if(nome==='rxo')renderRXO();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+carregar();
+atualizarHeader();
+renderCockpit();
 </script>
 </body>
 </html>
